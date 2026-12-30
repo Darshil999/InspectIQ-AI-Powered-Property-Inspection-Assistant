@@ -2,6 +2,8 @@
 
 Application AI provider: Google Gemini through the official `@google/genai` SDK. Model is configurable; current default candidate is `gemini-3.5-flash-lite`. Actual access and evaluation outcomes are recorded separately in VERIFICATION.md. Google API usage terms apply. No AI inspection outputs are hardcoded.
 
+M3 production assessments are genuine Gemini responses. Two recorded real outputs are included under `tests/fixtures/` solely for offline cache/review regression tests, explicitly identified as fixtures and never loaded by the production classifier. Test-only failure/concurrency outputs are not model-quality evidence. The live guard test is opt-in and consumes actual API quota. Formal evaluation remains M5; see [AI.md](AI.md).
+
 Development tool: Codex, used to analyze requirements, write and debug code, and execute verification. The initial OpenAI connectivity attempt returned a rate/quota limit; the user then switched the runtime provider to Gemini. OpenAI is not an application dependency or classification provider.
 
 | Component | Purpose | License recorded from distributed package |

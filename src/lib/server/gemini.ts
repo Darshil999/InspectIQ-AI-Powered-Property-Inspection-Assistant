@@ -53,6 +53,7 @@ export function geminiRequestPolicy(env: Environment = process.env) {
 }
 
 export class GeminiRequestError extends Error {
+  validationIssues?: { path: string; code: string }[];
   status: AccessResult["status"];
   retryAfterSeconds?: number;
   providerHttpStatus?: number;
@@ -143,6 +144,12 @@ async function scheduledRequest<T>(
 ): Promise<T> {
   const policy = geminiRequestPolicy(env);
   const task = scheduler.queue.then(async () => {
+    if (scheduler.cooldownUntil > Date.now())
+      throw new GeminiRequestError(
+        "rate_limited",
+        "Gemini is cooling down after a provider limit or temporary failure. Wait before retrying.",
+        Math.ceil((scheduler.cooldownUntil - Date.now()) / 1000),
+      );
     for (let attempt = 0; ; attempt++) {
       const delay = Math.max(scheduler.nextRequestAt, scheduler.cooldownUntil) - Date.now();
       if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
@@ -164,8 +171,37 @@ async function scheduledRequest<T>(
   return task;
 }
 
+export function geminiWireSchema(schema: z.ZodType) {
+  // Large numeric/string bounds multiply Gemini's constrained-decoding states.
+  // Keep object shape, required fields, enums and nullability on the wire;
+  // enforce every length/range/coverage constraint locally after generation.
+  const omitted = new Set([
+    "$schema",
+    "minimum",
+    "maximum",
+    "exclusiveMinimum",
+    "exclusiveMaximum",
+    "maxLength",
+    "minItems",
+    "maxItems",
+    "format",
+  ]);
+  function simplify(value: unknown): unknown {
+    if (Array.isArray(value)) return value.map(simplify);
+    if (value && typeof value === "object")
+      return Object.fromEntries(
+        Object.entries(value)
+          .filter(([key]) => !omitted.has(key))
+          .map(([key, child]) => [key, simplify(child)]),
+      );
+    return value;
+  }
+  return simplify(z.toJSONSchema(schema)) as Record<string, unknown>;
+}
+
 export async function requestGeminiJson<T>(options: {
   prompt: string;
+  systemInstruction?: string;
   schema: z.ZodType<T>;
   maxOutputTokens: number;
   env?: Environment;
@@ -184,8 +220,9 @@ export async function requestGeminiJson<T>(options: {
         model: config.model,
         contents: options.prompt,
         config: {
+          ...(options.systemInstruction ? { systemInstruction: options.systemInstruction } : {}),
           responseMimeType: "application/json",
-          responseJsonSchema: z.toJSONSchema(options.schema),
+          responseJsonSchema: geminiWireSchema(options.schema),
           maxOutputTokens: options.maxOutputTokens,
         },
       });
@@ -195,14 +232,28 @@ export async function requestGeminiJson<T>(options: {
           "invalid_response",
           "Gemini returned a blocked or incomplete response. It has not been accepted as a valid assessment.",
         );
+      let decoded: unknown;
       try {
-        return options.schema.parse(JSON.parse(response.text));
+        decoded = JSON.parse(response.text);
       } catch {
         throw new GeminiRequestError(
           "invalid_response",
           "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
         );
       }
+      const parsed = options.schema.safeParse(decoded);
+      if (!parsed.success) {
+        const error = new GeminiRequestError(
+          "invalid_response",
+          "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
+        );
+        error.validationIssues = parsed.error.issues.map((issue) => ({
+          path: issue.path.map(String).join("."),
+          code: issue.code,
+        }));
+        throw error;
+      }
+      return parsed.data;
     },
     env,
     options.retries ?? geminiRequestPolicy(env).maxRetries,

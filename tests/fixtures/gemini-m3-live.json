@@ -1,0 +1,67 @@
+{
+  "notice": "Real source-ID Gemini outputs captured during M3 integration on December 29, 2026 ET. Test-only cached fixtures, never imported by production code; not classification-quality evaluation evidence.",
+  "suggestions": [
+    {
+      "itemId": 2,
+      "evidenceRevision": 1,
+      "status": "suggested",
+      "label": "normal_wear",
+      "explanation": "A few small scuffs appeared near the hooks on walls that were freshly painted before move-in, which reflects ordinary minor everyday use over more than two years.",
+      "evidence": [
+        {
+          "field": "ageAtMoveIn",
+          "quote": "Painted before move-in"
+        },
+        {
+          "field": "moveOutNote",
+          "quote": "A few small scuffs near the hooks"
+        },
+        {
+          "field": "ratings",
+          "quote": "Move-in: 5/5; Move-out: 4/5"
+        },
+        {
+          "field": "dates",
+          "quote": "Move-in: 2024-09-01; Move-out: 2026-12-15; Tenancy: 835 days"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "runId": "bcdc2b29-d03c-4ce0-a1bd-3429144ff5a8",
+      "createdAt": "2026-12-30T02:18:44.676Z",
+      "promptVersion": "inspectiq-classification-v2",
+      "evidenceHash": "7f7e8d57c2a66324ea42d5f5cf7bb3258bb2b07db7506f796801f3470ac7aebe",
+      "uncertainty": ""
+    },
+    {
+      "itemId": 16,
+      "evidenceRevision": 1,
+      "status": "needs_review",
+      "label": "damage",
+      "explanation": "The rating is unchanged at 4 out of 5 despite notes describing a new chip on the edge of the sink.",
+      "evidence": [
+        {
+          "field": "ageAtMoveIn",
+          "quote": "10 years"
+        },
+        {
+          "field": "moveOutNote",
+          "quote": "New chip on the edge of the sink, 1 cm"
+        },
+        {
+          "field": "ratings",
+          "quote": "Move-in: 4/5; Move-out: 4/5"
+        },
+        {
+          "field": "dates",
+          "quote": "Move-in: 2024-09-01; Move-out: 2026-12-15; Tenancy: 835 days"
+        }
+      ],
+      "model": "gemini-3.5-flash-lite",
+      "runId": "88279edc-605f-4827-8716-7785efd08ef7",
+      "createdAt": "2026-12-30T02:19:02.831Z",
+      "promptVersion": "inspectiq-classification-v2",
+      "evidenceHash": "b04a6bb26082046fca17bbdda416bf39535fed73bc09e2de087df5107595549c",
+      "uncertainty": "Note conflict due to unchanged rating alongside a newly described chip."
+    }
+  ]
+}

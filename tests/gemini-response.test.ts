@@ -11,7 +11,7 @@ vi.mock("@google/genai", async (original) => ({
   },
 }));
 
-import { requestGeminiJson, verifyGeminiAccess } from "../src/lib/server/gemini";
+import { geminiWireSchema, requestGeminiJson, verifyGeminiAccess } from "../src/lib/server/gemini";
 
 const env = {
   GEMINI_API_KEY: "fictional-transport-test-value",
@@ -21,12 +21,34 @@ const env = {
 };
 const schema = z.object({ ready: z.literal(true) });
 beforeEach(() => {
+  const state = (
+    globalThis as typeof globalThis & {
+      inspectiqGeminiScheduler?: { nextRequestAt: number; cooldownUntil: number };
+    }
+  ).inspectiqGeminiScheduler;
+  if (state) {
+    state.nextRequestAt = 0;
+    state.cooldownUntil = 0;
+  }
   transport.generate.mockReset();
   transport.metadata.mockReset();
 });
 afterEach(() => vi.useRealTimers());
 
 describe("Gemini structured-output trust boundary", () => {
+  it("simplifies provider decoding constraints while retaining local range validation", () => {
+    const strict = z.object({
+      count: z.number().int().positive().max(10),
+      note: z.string().min(3).max(20),
+      label: z.enum(["damage", "maintenance"]).nullable(),
+    });
+    const wire = JSON.stringify(geminiWireSchema(strict));
+    expect(wire).toContain('"enum"');
+    expect(wire).toContain('"required"');
+    expect(wire).not.toContain('"maximum"');
+    expect(wire).not.toContain('"maxLength"');
+    expect(strict.safeParse({ count: 100, note: "x", label: "damage" }).success).toBe(false);
+  });
   it("accepts only a completed schema-valid response", async () => {
     transport.generate.mockResolvedValue({
       text: '{"ready":true}',
@@ -87,6 +109,23 @@ describe("Gemini structured-output trust boundary", () => {
     expect(transport.metadata).toHaveBeenCalledTimes(2);
     expect(transport.generate).toHaveBeenCalledTimes(1);
   });
+  it("recovers from a transient generation failure using only bounded retries", async () => {
+    vi.useFakeTimers();
+    transport.generate
+      .mockRejectedValueOnce(
+        new ApiError({ status: 503, message: "Test-only provider unavailable" }),
+      )
+      .mockResolvedValue({ text: '{"ready":true}', candidates: [{ finishReason: "STOP" }] });
+    const pending = requestGeminiJson({
+      prompt: "Test-only input",
+      schema,
+      maxOutputTokens: 100,
+      env: { ...env, GEMINI_MAX_RETRIES: "2" },
+    });
+    await vi.runAllTimersAsync();
+    expect(await pending).toEqual({ ready: true });
+    expect(transport.generate).toHaveBeenCalledTimes(2);
+  });
   it("stops immediately on quota exhaustion instead of burning automatic retries", async () => {
     transport.generate.mockRejectedValue(
       new ApiError({ status: 429, message: "Test-only exhausted quota" }),
@@ -99,6 +138,15 @@ describe("Gemini structured-output trust boundary", () => {
         env: { ...env, GEMINI_MAX_RETRIES: "2" },
       }),
     ).rejects.toMatchObject({ status: "rate_limited", retryAfterSeconds: 60 });
+    expect(transport.generate).toHaveBeenCalledTimes(1);
+    await expect(
+      requestGeminiJson({
+        prompt: "Must not call the provider during cooldown",
+        schema,
+        maxOutputTokens: 100,
+        env,
+      }),
+    ).rejects.toMatchObject({ status: "rate_limited" });
     expect(transport.generate).toHaveBeenCalledTimes(1);
   });
 });

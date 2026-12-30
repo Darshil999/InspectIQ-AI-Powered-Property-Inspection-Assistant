@@ -92,6 +92,9 @@ export const suggestionSchema = z.object({
   model: z.string(),
   runId: z.string(),
   createdAt: z.string().datetime(),
+  promptVersion: z.string().default("legacy"),
+  evidenceHash: z.string().default(""),
+  uncertainty: z.string().max(1000).default(""),
 });
 
 export const decisionSchema = z.object({
@@ -101,6 +104,16 @@ export const decisionSchema = z.object({
   outcome: z.enum(["accepted", "corrected", "follow_up", "manual"]),
   reason: z.string().max(2000),
   decidedAt: z.string().datetime(),
+  originalSuggestion: suggestionSchema.nullable().default(null),
+});
+
+export const assessmentFailureSchema = z.object({
+  itemId: z.number().int().positive(),
+  evidenceRevision: z.number().int().nonnegative(),
+  code: z.string().max(100),
+  message: z.string().max(1000),
+  attemptedAt: z.string().datetime(),
+  retryAfterSeconds: z.number().int().nonnegative().optional(),
 });
 
 export const importNoticeSchema = z.object({
@@ -129,6 +142,7 @@ export const inspectionSchema = z
     photos: z.array(photoSchema),
     suggestions: z.array(suggestionSchema),
     decisions: z.array(decisionSchema),
+    assessmentFailures: z.array(assessmentFailureSchema).default([]),
     evidenceRevisions: z
       .record(z.string().regex(/^\d+$/), z.number().int().nonnegative())
       .default({}),
@@ -139,7 +153,12 @@ export const inspectionSchema = z
     const ids = value.baseline.map((item) => item.id);
     if (new Set(ids).size !== ids.length)
       context.addIssue({ code: "custom", message: "Baseline item IDs must be unique." });
-    for (const name of ["observations", "suggestions", "decisions"] as const) {
+    for (const name of [
+      "observations",
+      "suggestions",
+      "decisions",
+      "assessmentFailures",
+    ] as const) {
       const entries = value[name];
       if (new Set(entries.map((entry) => entry.itemId)).size !== entries.length)
         context.addIssue({ code: "custom", message: `Duplicate item in ${name}.` });
@@ -168,11 +187,23 @@ export type BaselineItem = z.infer<typeof baselineItemSchema>;
 export type Observation = z.infer<typeof observationSchema>;
 export type ImportNotice = z.infer<typeof importNoticeSchema>;
 export type Photo = z.infer<typeof photoSchema>;
+export type Suggestion = z.infer<typeof suggestionSchema>;
+export type Decision = z.infer<typeof decisionSchema>;
 
 export function groupByRoom(items: BaselineItem[]) {
   const rooms = new Map<string, BaselineItem[]>();
   for (const item of items) rooms.set(item.room, [...(rooms.get(item.room) ?? []), item]);
   return Array.from(rooms, ([name, roomItems]) => ({ name, items: roomItems }));
+}
+
+export function formatTimestamp(value: string) {
+  return new Intl.DateTimeFormat("en-CA", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "America/Toronto",
+  }).format(new Date(value));
 }
 
 export function formatDate(value: string) {

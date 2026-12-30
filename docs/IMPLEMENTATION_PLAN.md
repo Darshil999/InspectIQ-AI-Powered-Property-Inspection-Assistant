@@ -1,6 +1,6 @@
 # InspectIQ: requirements and implementation plan
 
-Status: M1 approved by the user; M2 implemented and verified for review. M3 is not authorized. Stop after every milestone for explicit authorization of the next milestone.
+Status: M1 and M2 approved by the user; M3 implemented and verified for review. M4 is not authorized. Stop after every milestone for explicit authorization of the next milestone.
 
 Updated December 29, 2026, approximately 6:56 p.m. Eastern Time after approval. The deadline is December 30 at noon ET, leaving approximately 17 hours 4 minutes when implementation began. The six milestones include explicit user review/commit pauses. Recalculate time after each pause and preserve the mandatory workflow and submission buffer. A 20/20 score is a design target, not a predicted or guaranteed result.
 
@@ -177,7 +177,7 @@ Send only fictional item evidence, dates, ratings, notes, age text, and the work
 
 The proposed structured response contains item ID, assessment status, a nullable single suggested label from the three permitted categories, reason, cited evidence references, and an uncertainty/follow-up message. A normal supported deterioration assessment requires exactly one label. A blocked or conflicting case must be visibly marked and cannot masquerade as a completed classification. Avoid uncalibrated numerical confidence percentages.
 
-Validation checks schema and enum correctness, expected/unique IDs, response coverage, source-revision match, evidence references and exact source excerpts, prohibited labels on improved/non-comparable items, and required fields for each assessment status. Structural validation does not prove semantic truth; evaluation and human review address that limit.
+Validation checks schema and enum correctness, expected/unique IDs, response coverage, source-revision match, evidence references and exact source excerpts, prohibited labels on improved/non-comparable items, and required fields for each assessment status. M3's final v2 contract asks Gemini to select nonempty source IDs, which the server resolves to exact supplied text; this replaced generated quote strings after observed empty-citation failures. Full local bounds/business validation remains strict. Structural validation does not prove semantic truth; evaluation and human review address that limit.
 
 Use bounded batches of changed comparable items and equal-rating note conflicts, request timeouts, limited retry/backoff for transient errors, and per-item retry. Cache only actual validated responses tied to unchanged evidence; identify cached results honestly. Any material evidence edit invalidates its prior suggestion and approval. A late response cannot overwrite newer evidence or a human correction.
 
@@ -210,6 +210,8 @@ Make the exact cases, category criteria, and accepted uncertainty behaviors fixe
 
 Evaluation targets are all clear cases correct and every guard case handled safely. These are acceptance goals, not observed results. If failures occur, record them, fix what is feasible, and rerun transparently; keep the distinction between a development set and any fresh held-out cases. A small synthetic set cannot establish production accuracy.
 
+M3 development used the official sample and three live guard inputs (empty descriptive note, vague deterioration, instruction-like note). Some development outputs were rejected, and the final source-ID guard check passed after those failures. These are not held-out quality results or an accuracy score. M5 must freeze exact cases/expectations before its calls, include fresh variants beyond these development inputs, and retain all failures and denominators.
+
 Verification layers and acceptance:
 
 - **Import:** actual supplied workbook; three expected tabs; required headers; duplicate/mismatched/missing IDs; unknown rooms/items handled visibly; invalid/out-of-range/fractional ratings; legitimate blanks; extra columns; malformed/oversized XLSX; no formula execution or silent conversion of formula cells to trustworthy ratings.
@@ -241,7 +243,9 @@ M2 checkpoint, December 29 at approximately 8:20 p.m. ET: approximately **15 hou
 
 After EACH milestone STOP and provide: completed functionality; files created/modified; actual tests and results; simple manual verification steps; remaining issues; suggested commit message. Wait for the user's explicit authorization before starting the next milestone; the user will review and manually commit first. Implement all technical work autonomously, including execution, debugging and fixes. Ask only for credentials, essential approvals, or necessary manual verification. Never stage or commit. The user controls all Git changes, public visibility, uploads, and submission.
 
-Suggested M2 commit message after manual review: `feat: add mobile move-out inspections and licensed photo evidence`.
+M3 checkpoint, December 29 at approximately 9:35 p.m. ET: approximately **14 hours 25 minutes** remain before the December 30 noon deadline. Original M4-M6 estimates total **5 hours 15 minutes**, leaving approximately **9 hours 10 minutes** for review pauses, uncertainty, recording and submission. Recalculate on M4 authorization; keep the 9 a.m. feature-freeze and 11:30 a.m. submission targets. M3 did not begin report generation or formal AI evaluation.
+
+Suggested M3 commit message after manual review: `feat: add evidence-grounded Gemini assessments and human review`.
 
 ## 11. Demonstration outline: target 2 minutes 50 seconds
 
@@ -295,7 +299,7 @@ The three original reference files are already tracked in the starting repositor
 | Tracked reference files | Accidental redistribution or false assumption ignore removed them | Disclosed; manual user review/index management; preserve originals |
 | Time pressure | Missed mandatory steps or incomplete recording | Mandatory-first milestones, early AI/photo checks, feature freeze, submission buffer |
 
-M1 and M2 verification is recorded in `docs/VERIFICATION.md`: actual workbook import; complete mobile move-out entry; missing-rating handling; three licensed illustrative photo pairs; uploads/previews/removal; persistence across refresh and a real production-server restart; unit/browser tests; lint/types/build; credential-boundary scan; and live Gemini connectivity. The default was changed to `gemini-3.5-flash-lite` after repeated temporary failures from `gemini-3.8-flash`; it passed the CLI and production UI probes in M1 and the live CLI recheck in M2. Exact active project quotas remain unknown. Comparison/classification, human-review UI, reports and actual AI classification-quality evaluation remain M3-M6 work.
+M1-M3 verification is recorded in `docs/VERIFICATION.md`: actual import/mobile inspection/photos/persistence; deterministic 18/5/1/2 comparisons; genuine validated Gemini classifications; source-ID evidence validation; cache reuse; human acceptance/correction/manual/follow-up/reopen; stale-result protection; restart persistence; tests/types/lint/build and credential-boundary checks. The final model remains `gemini-3.5-flash-lite`. Exact active project quotas remain unknown. Portable reports remain M4, formal AI classification-quality evaluation M5, and final submission preparation M6. Test-only corrections were reopened, leaving genuine human review pending.
 
 ## 14. Work completed in this planning phase
 

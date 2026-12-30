@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./inspection.css";
+@import "./comparison.css";
 
 :root {
   --canvas: #f6f7f9;

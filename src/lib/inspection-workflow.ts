@@ -38,6 +38,7 @@ export function touchEvidence(inspection: Inspection, itemId: number): Inspectio
     },
     suggestions: inspection.suggestions.filter((entry) => entry.itemId !== itemId),
     decisions: inspection.decisions.filter((entry) => entry.itemId !== itemId),
+    assessmentFailures: inspection.assessmentFailures.filter((entry) => entry.itemId !== itemId),
   };
 }
 

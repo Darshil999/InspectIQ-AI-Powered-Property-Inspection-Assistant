@@ -12,7 +12,7 @@ export default async function Home({
   const params = await searchParams;
   const initialSection: WorkspaceSection =
     typeof params.view === "string" &&
-    ["overview", "records", "inspection", "photos"].includes(params.view)
+    ["overview", "records", "inspection", "photos", "comparison"].includes(params.view)
       ? (params.view as WorkspaceSection)
       : "overview";
   const initialItemId =

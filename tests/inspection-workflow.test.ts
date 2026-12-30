@@ -149,6 +149,9 @@ describe("room walkthrough and evidence revisions", () => {
         explanation: "Test fixture only, not a model result",
         evidence: [],
         model: "test-only",
+        promptVersion: "test-only",
+        evidenceHash: "test-only",
+        uncertainty: "",
         runId: "fixture",
         createdAt: new Date().toISOString(),
       });
@@ -158,6 +161,7 @@ describe("room walkthrough and evidence revisions", () => {
         label: "normal_wear",
         outcome: "accepted",
         reason: "Test fixture",
+        originalSuggestion: null,
         decidedAt: new Date().toISOString(),
       });
     }

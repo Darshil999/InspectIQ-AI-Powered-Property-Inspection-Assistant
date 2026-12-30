@@ -16,6 +16,7 @@ import {
   ClipboardCheck,
   FileSpreadsheet,
   FolderOpen,
+  GitCompareArrows,
   House,
   LayoutDashboard,
   LoaderCircle,
@@ -38,26 +39,31 @@ import {
 import type { AccessResult } from "@/lib/server/gemini";
 import { InspectionWorkspace } from "./inspection-workspace";
 import { PhotoGallery } from "./photo-manager";
+import { ComparisonWorkspace } from "./comparison-workspace";
 import { inspectionProgress } from "@/lib/inspection-workflow";
 
-export type WorkspaceSection = "overview" | "records" | "inspection" | "photos";
+export type WorkspaceSection = "overview" | "records" | "inspection" | "photos" | "comparison";
 const pageTitles = {
   overview: "Every detail, accounted for.",
   records: "The starting point, documented.",
   inspection: "Walk through. Leave a clear record.",
   photos: "Both views. One clear record.",
+  comparison: "See the change. Make the call.",
 };
 const pageDescriptions = {
   overview: "A clearer picture of your property, from the first inspection to the last.",
   records: "Original move-in conditions, organized by room. Nothing assumed. Nothing overwritten.",
   inspection: "Capture the move-out condition room by room. Your original baseline stays intact.",
   photos: "Keep paired photographs, source credits and missing evidence visible.",
+  comparison:
+    "Compare the original evidence, review Gemini’s assessment and record your final decision.",
 };
 const sectionLabels = {
   overview: "Overview",
   records: "Move-in records",
   inspection: "Move-out inspection",
   photos: "Photo evidence",
+  comparison: "Compare & review",
 };
 
 type Props = {
@@ -216,7 +222,7 @@ export function Workspace({
     if (
       unsaved &&
       !window.confirm(
-        "Discard unsaved rating and note changes before leaving this item? Saved photos will remain.",
+        "Discard unsaved inspection or review changes before leaving? Saved records and photos will remain.",
       )
     )
       return false;
@@ -309,6 +315,13 @@ export function Workspace({
             aria-current={section === "photos" ? "page" : undefined}
           >
             <Camera size={19} /> Photo evidence
+          </button>
+          <button
+            className={clsx(section === "comparison" && "active")}
+            onClick={() => navigateSection("comparison")}
+            aria-current={section === "comparison" ? "page" : undefined}
+          >
+            <GitCompareArrows size={19} /> Compare &amp; review
           </button>
         </nav>
         {inspection && (
@@ -491,7 +504,7 @@ export function Workspace({
                     </h2>
                     <p>
                       {progress.rated} rated · {progress.notChecked} not checked ·{" "}
-                      {progress.pending} not yet inspected ? {progress.photoPairs} complete photo
+                      {progress.pending} not yet inspected · {progress.photoPairs} complete photo
                       pairs
                     </p>
                     <progress
@@ -502,9 +515,17 @@ export function Workspace({
                   </div>
                   <button
                     className="button button-primary"
-                    onClick={() => navigateSection("inspection")}
+                    onClick={() =>
+                      navigateSection(
+                        progress.recorded === progress.total ? "comparison" : "inspection",
+                      )
+                    }
                   >
-                    {progress.recorded ? "Continue inspection" : "Start move-out"}
+                    {progress.recorded === progress.total
+                      ? "Compare & review"
+                      : progress.recorded
+                        ? "Continue inspection"
+                        : "Start move-out"}
                     <ArrowRight size={16} />
                   </button>
                 </section>
@@ -878,6 +899,15 @@ export function Workspace({
               onDirtyChange={setUnsaved}
               onItemSelected={selectedItem}
               initialItemId={lastItemId}
+            />
+          ) : section === "comparison" ? (
+            <ComparisonWorkspace
+              inspection={inspection}
+              model={aiConfiguration.model}
+              configured={aiConfiguration.configured}
+              onUpdate={setInspection}
+              onDirtyChange={setUnsaved}
+              onOpenItem={(id) => navigateSection("inspection", id)}
             />
           ) : (
             <PhotoGallery

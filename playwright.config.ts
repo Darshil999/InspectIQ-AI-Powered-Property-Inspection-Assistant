@@ -9,7 +9,11 @@ export default defineConfig({
   webServer: {
     command: "node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port 3100",
     url: "http://127.0.0.1:3100",
-    env: { INSPECTIQ_DATA_DIR: "tmp/e2e-data" },
+    env: {
+      INSPECTIQ_DATA_DIR: "tmp/e2e-data",
+      GEMINI_API_KEY: "",
+      GEMINI_MODEL: "gemini-3.5-flash-lite",
+    },
     reuseExistingServer: false,
     timeout: 120000,
   },
