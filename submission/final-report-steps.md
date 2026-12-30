@@ -1,10 +1,10 @@
 # Generate the genuine submission report
 
-The genuine workspace has 26 observations, six illustrative photographs and 19 genuine saved Gemini assessments. **At the release-preparation handoff it has zero human decisions.** The agent has not approved them. Existing verification-only HTML/PDF under `tmp/` is test evidence, never the finished submission report.
+The genuine workspace has 26 observations, six illustrative photographs and 19 genuine saved Gemini assessments. **The participant has now completed all 19 human reviews.** The app-generated final HTML is saved at `submission/inspection-report.html`, revision 59, and has been verified offline. The instructions below also explain regeneration if decisions change; the agent did not select or alter any category. Existing verification-only HTML/PDF under `tmp/` is test evidence, never the finished submission report.
 
 ## 1. Review all pending assessments
 
-Open http://127.0.0.1:3000/?view=report and select **Review pending items (19)**. Read the original move-in and saved move-out observations, ratings, age context, AI explanation and supporting evidence for each item. Each explicit save advances the pending queue; navigation alone approves nothing.
+Open http://127.0.0.1:3000/?view=report and select **Review pending items** if any reviews are pending. The current export has 19/19 reviews complete. Read the original move-in and saved move-out observations, ratings, age context, AI explanation and supporting evidence for each item. Each explicit save advances the pending queue; navigation alone approves nothing.
 
 Do not reimport the workbook, clear the genuine data directory or edit observations just to obtain a convenient label. Relevant evidence/photo edits deliberately invalidate the affected suggestion and decision. Reuse of a current saved assessment requires no new API call.
 
@@ -32,7 +32,7 @@ Open the downloaded file and verify:
 - Missing ratings, dishwasher improvement, sink conflict, unsafe ratings, six photos/three pairs and credits remain visible.
 - Its report revision matches the latest decisions. Regenerate after any subsequent evidence or decision change.
 
-Copy the actual downloaded file to **`submission/inspection-report.html`** using your file manager, retaining its embedded images. Do not copy `tmp/m5-verification-final.html` or any other automated fixture. The target file is intentionally absent until genuine review/export is complete.
+Copy the actual downloaded file to **`submission/inspection-report.html`** using your file manager, retaining its embedded images. Do not copy `tmp/m5-verification-final.html` or any other automated fixture. The target now contains the genuine validated final HTML. Regenerate it if any relevant decision/evidence changes.
 
 ## 5. Export PDF if desired
 

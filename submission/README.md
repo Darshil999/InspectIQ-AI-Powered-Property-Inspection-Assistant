@@ -1,18 +1,18 @@
 # Submission preparation
 
-This folder contains the prepared handover materials. It does **not** claim that an entry has been submitted or that genuine human reviews have been completed.
+The participant has completed **19/19 genuine human reviews**. The application-generated [final HTML report](inspection-report.html), revision 59, is included and verified offline. The entry has **not** been submitted or published by the agent; actual video, manual Git/public links and form submission remain participant actions.
 
-| Material                                          | File                                                                                               | Status at handoff                                                                  |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Judge run note, up to one page                    | [run-note.md](run-note.md)                                                                         | Prepared; copy its body into form field 8.                                         |
-| Tools/materials disclosure and actual form fields | [form-answers.md](form-answers.md)                                                                 | Prepared; participant provides private identity, team choices and actual URLs.     |
-| Genuine review/export procedure                   | [final-report-steps.md](final-report-steps.md)                                                     | Ready; **19 genuine human reviews pending**.                                       |
-| Finished report                                   | `inspection-report.html` (optional `inspection-report.pdf`)                                        | **Not yet present.** Generate through the app after genuine review, then add here. |
-| 2:45 demonstration                                | [demo-script.md](demo-script.md)                                                                   | Script prepared; actual recording/video URL pending.                               |
-| Recording checks/fallback                         | [recording-checklist.md](recording-checklist.md)                                                   | Prepared.                                                                          |
-| Requirement-by-requirement matrix                 | [compliance-checklist.md](compliance-checklist.md)                                                 | Technical evidence mapped; participant requirements explicitly pending.            |
-| Architecture / finalist explanation               | [ARCHITECTURE.md](../docs/ARCHITECTURE.md), [TECHNICAL_HANDOVER.md](../docs/TECHNICAL_HANDOVER.md) | Prepared; includes five small-change explanations for a separate scratch copy.     |
-| Actual release checks / evaluation                | [VERIFICATION.md](../docs/VERIFICATION.md), [EVALUATION.md](../docs/EVALUATION.md)                 | Recorded outcomes and limitations; original M5 outputs retained.                   |
+| Material                                          | File                                                                                               | Status at handoff                                                                                    |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Judge run note, up to one page                    | [run-note.md](run-note.md)                                                                         | Prepared; copy its body into form field 8.                                                           |
+| Tools/materials disclosure and actual form fields | [form-answers.md](form-answers.md)                                                                 | Prepared; participant provides private identity, team choices and actual URLs.                       |
+| Genuine review/export procedure                   | [final-report-steps.md](final-report-steps.md)                                                     | Completed: **19/19 genuine reviews saved**.                                                          |
+| Finished report                                   | [inspection-report.html](inspection-report.html) (PDF optional)                                    | **Generated and verified:** 26 items, seven rooms, three embedded photo pairs; no draft/test banner. |
+| 2:45 demonstration                                | [demo-script.md](demo-script.md)                                                                   | Script prepared; actual recording/video URL pending.                                                 |
+| Recording checks/fallback                         | [recording-checklist.md](recording-checklist.md)                                                   | Prepared.                                                                                            |
+| Requirement-by-requirement matrix                 | [compliance-checklist.md](compliance-checklist.md)                                                 | Technical evidence mapped; participant requirements explicitly pending.                              |
+| Architecture / finalist explanation               | [ARCHITECTURE.md](../docs/ARCHITECTURE.md), [TECHNICAL_HANDOVER.md](../docs/TECHNICAL_HANDOVER.md) | Prepared; includes five small-change explanations for a separate scratch copy.                       |
+| Actual release checks / evaluation                | [VERIFICATION.md](../docs/VERIFICATION.md), [EVALUATION.md](../docs/EVALUATION.md)                 | Recorded outcomes and limitations; original M5 outputs retained.                                     |
 
 ## Participant's final sequence
 

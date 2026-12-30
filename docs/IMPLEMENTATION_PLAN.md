@@ -1,6 +1,6 @@
 # InspectIQ: requirements and implementation plan
 
-Status: M1-M5 approved by the user; M6 technical release verification and submission preparation are complete, with participant-only actions outstanding. The genuine inspection still has 19 pending reviews and zero human decisions; no automated decision or verification export substitutes for the finished report. The participant must review, export/add the genuine report, record/upload the video, manually publish GitHub and submit before noon. No Git state, publication or submission is changed by the agent.
+Status: M1-M5 approved by the user; M6 technical release verification and submission preparation are complete, with participant-only actions outstanding. The user completed 19/19 genuine reviews and the actual final HTML is generated at submission/inspection-report.html (revision 59), independently verified offline with six embedded photos. No automated decisions were substituted. The participant must still record/upload the video, manually publish GitHub and submit before noon. No Git state, publication or submission is changed by the agent.
 
 Updated December 29, 2026, approximately 6:56 p.m. Eastern Time after approval. The deadline is December 30 at noon ET, leaving approximately 17 hours 4 minutes when implementation began. The six milestones include explicit user review/commit pauses. Recalculate time after each pause and preserve the mandatory workflow and submission buffer. A 20/20 score is a design target, not a predicted or guaranteed result.
 

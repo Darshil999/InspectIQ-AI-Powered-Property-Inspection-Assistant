@@ -461,3 +461,13 @@ At approximately **2:20 a.m. ET December 30**, about **9 hours 40 minutes** rema
 Suggested final manual commit: `docs: prepare verified release and hackathon submission handover`.
 
 **M6 technical handover complete. No further feature work or Git/publication/submission action is authorized implicitly.**
+
+## Genuine final HTML after participant review — December 30, 2:53 a.m. ET
+
+The participant completed all **19 genuine human decisions**: 18 accepted suggestions and one reasoned manual sink decision. Current inspection revision **59** passes final readiness with **zero blockers**, 26 recorded items, seven rooms and three readable photo pairs. Categories chosen by the participant: **six normal wear, seven damage, six maintenance**; no follow-up decisions. No saved category correction is claimed: a manual decision is distinct from changing an AI label.
+
+Generated **submission/inspection-report.html** through the real same-origin POST /api/report final-export route at 2026-12-30T07:53:39.371Z. Report ID **IQ-286A3093-R59**. HTML SHA-256: **a582e0b01a96f4ec5c26f8e98c856239f4706ddc617abf09adb80012a20bab70**. The snapshot is genuine, with no DRAFT or VERIFICATION ONLY banner. Original AI suggestions remain separate from the final human choices.
+
+Actual offline Chromium file check: **26 items, seven rooms, six decoded embedded images, all 19 exact human labels/outcomes/reasons verified**, no category on improved/missing-rating items 12/22/26, zero external HTTP requests, zero browser errors and no horizontal overflow at 390/320 px. Cover and sink/manual-decision views visually inspected. Configured-credential/private-path scan passed. The complete saved inspection hash remained **0175653d023da0732b82a46e62c917746f32a21ae0cae8890f68779338a91e32** before and after export/verification: no decision, observation or assessment was altered by the export. No Gemini requests were made.
+
+Updated current handover/status documents to reflect the completed human reviews/report. Earlier milestone records describing zero decisions are historical checkpoints. No PDF was generated in this action; the self-contained HTML retains approved print styling. Actual video/correction demonstration, participant Git/public visibility, eligibility/confirmations and form submission remain pending. The agent performed no Git mutation or publication/submission.
