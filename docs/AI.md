@@ -42,6 +42,8 @@ After a response, the server rereads the latest record. It merges only results w
 
 ## Human authority and M4 data
 
+The workbook associates damage with tenant use beyond ordinary wear and maintenance with a repair need. The app describes the observed condition category; it does not establish who caused it, legal responsibility or who pays. When evidence cannot support a category/cause, retain uncertainty or reasoned follow-up. A damage suggestion is not proof of tenant causation. This distinction preserves the brief's prohibition on financial/legal determinations and the human's final judgment.
+
 A supported current suggestion can be accepted. A correction changes its category and requires a reason. An uncertain same-category confirmation or a decision without an AI suggestion is explicitly manual and requires a reason. Follow-up requires a reason and no category. A reviewer can edit or reopen a saved decision.
 
 Human decisions are stored separately from AI suggestions. `originalSuggestion` retains the exact suggestion snapshot associated with the decision, including its model/run/evidence. The M4 report uses the **human decision label/outcome**, not the AI label as an automatic final category. A follow-up remains a visible exception, with no category. Items outside the deterioration/conflict review set must not be labeled. Evidence edits remove that item's stale suggestion, failed-attempt state and human decision; other items are preserved.
