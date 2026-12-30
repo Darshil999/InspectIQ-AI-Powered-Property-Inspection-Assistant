@@ -1,0 +1,38 @@
+# Local competition references and analysis intermediates.
+# Existing tracked files are NOT untracked by this rule; review them manually.
+/references/
+/tmp/
+/.cache/
+
+# Secrets: commit only placeholder examples.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript dependencies and generated output.
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Local inspection records, uploads, and databases.
+/data/local/
+/uploads/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Editor and operating system files.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

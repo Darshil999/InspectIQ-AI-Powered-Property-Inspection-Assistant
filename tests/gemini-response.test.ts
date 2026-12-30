@@ -1,0 +1,104 @@
+import { ApiError } from "@google/genai";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+
+// Test-only transport doubles exercise validation/failure paths; never used by the app or quality evaluation.
+const transport = vi.hoisted(() => ({ generate: vi.fn(), metadata: vi.fn() }));
+vi.mock("@google/genai", async (original) => ({
+  ...(await original<typeof import("@google/genai")>()),
+  GoogleGenAI: class {
+    models = { generateContent: transport.generate, get: transport.metadata };
+  },
+}));
+
+import { requestGeminiJson, verifyGeminiAccess } from "../src/lib/server/gemini";
+
+const env = {
+  GEMINI_API_KEY: "fictional-transport-test-value",
+  GEMINI_MODEL: "test-only",
+  GEMINI_MIN_INTERVAL_MS: "1",
+  GEMINI_MAX_RETRIES: "0",
+};
+const schema = z.object({ ready: z.literal(true) });
+beforeEach(() => {
+  transport.generate.mockReset();
+  transport.metadata.mockReset();
+});
+afterEach(() => vi.useRealTimers());
+
+describe("Gemini structured-output trust boundary", () => {
+  it("accepts only a completed schema-valid response", async () => {
+    transport.generate.mockResolvedValue({
+      text: '{"ready":true}',
+      candidates: [{ finishReason: "STOP" }],
+    });
+    expect(
+      await requestGeminiJson({
+        prompt: "Test-only connectivity input",
+        schema,
+        maxOutputTokens: 100,
+        env,
+      }),
+    ).toEqual({ ready: true });
+  });
+  it.each(["not JSON", '{"ready":false}', "{}"])(
+    "rejects invalid JSON or schema output: %s",
+    async (text) => {
+      transport.generate.mockResolvedValue({ text, candidates: [{ finishReason: "STOP" }] });
+      await expect(
+        requestGeminiJson({ prompt: "Test input", schema, maxOutputTokens: 100, env }),
+      ).rejects.toMatchObject({ status: "invalid_response" });
+    },
+  );
+  it("rejects a truncated response even if its partial text looks valid", async () => {
+    transport.generate.mockResolvedValue({
+      text: '{"ready":true}',
+      candidates: [{ finishReason: "MAX_TOKENS" }],
+    });
+    await expect(
+      requestGeminiJson({ prompt: "Test input", schema, maxOutputTokens: 100, env }),
+    ).rejects.toMatchObject({ status: "invalid_response" });
+  });
+  it("does not report verified access when model metadata rejects the credential", async () => {
+    transport.metadata.mockRejectedValue(
+      new ApiError({ status: 400, message: "API_KEY_INVALID fictional-sensitive-request-data" }),
+    );
+    const result = await verifyGeminiAccess(env);
+    expect(result.status).toBe("authentication_error");
+    expect(transport.generate).not.toHaveBeenCalled();
+    expect(JSON.stringify(result)).not.toContain("fictional-sensitive-request-data");
+  });
+  it("recovers from a temporary model-metadata failure with bounded retry", async () => {
+    vi.useFakeTimers();
+    transport.metadata
+      .mockRejectedValueOnce(new ApiError({ status: 503, message: "Test-only unavailable" }))
+      .mockResolvedValue({
+        supportedActions: ["generateContent"],
+        inputTokenLimit: 1000,
+        outputTokenLimit: 100,
+      });
+    transport.generate.mockResolvedValue({
+      text: '{"ready":true}',
+      candidates: [{ finishReason: "STOP" }],
+    });
+    const pending = verifyGeminiAccess({ ...env, GEMINI_MAX_RETRIES: "2" });
+    await vi.runAllTimersAsync();
+    expect((await pending).status).toBe("verified");
+    expect(transport.metadata).toHaveBeenCalledTimes(2);
+    expect(transport.generate).toHaveBeenCalledTimes(1);
+  });
+  it("stops immediately on quota exhaustion instead of burning automatic retries", async () => {
+    transport.generate.mockRejectedValue(
+      new ApiError({ status: 429, message: "Test-only exhausted quota" }),
+    );
+    await expect(
+      requestGeminiJson({
+        prompt: "Test input",
+        schema,
+        maxOutputTokens: 100,
+        env: { ...env, GEMINI_MAX_RETRIES: "2" },
+      }),
+    ).rejects.toMatchObject({ status: "rate_limited", retryAfterSeconds: 60 });
+    expect(transport.generate).toHaveBeenCalledTimes(1);
+  });
+});
