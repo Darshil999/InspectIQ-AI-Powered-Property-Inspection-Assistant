@@ -199,6 +199,19 @@ export function geminiWireSchema(schema: z.ZodType) {
   return simplify(z.toJSONSchema(schema)) as Record<string, unknown>;
 }
 
+// Opt-in evaluation instrumentation. Never contains credentials, headers or raw provider errors.
+export type GeminiAttempt = {
+  startedAt: string;
+  latencyMs: number;
+  status: "validated" | AccessResult["status"];
+  finishReason?: string;
+  inputTokens?: number;
+  outputTokens?: number;
+  totalTokens?: number;
+  thoughtTokens?: number;
+  returnedText?: string;
+};
+
 export async function requestGeminiJson<T>(options: {
   prompt: string;
   systemInstruction?: string;
@@ -206,6 +219,7 @@ export async function requestGeminiJson<T>(options: {
   maxOutputTokens: number;
   env?: Environment;
   retries?: number;
+  onAttempt?: (attempt: GeminiAttempt) => void;
 }): Promise<T> {
   const env = options.env ?? process.env;
   const config = geminiConfiguration(env);
@@ -216,44 +230,67 @@ export async function requestGeminiJson<T>(options: {
     );
   return scheduledRequest(
     async () => {
-      const response = await clientFor(env).models.generateContent({
-        model: config.model,
-        contents: options.prompt,
-        config: {
-          ...(options.systemInstruction ? { systemInstruction: options.systemInstruction } : {}),
-          responseMimeType: "application/json",
-          responseJsonSchema: geminiWireSchema(options.schema),
-          maxOutputTokens: options.maxOutputTokens,
-        },
-      });
-      const candidate = response.candidates?.[0];
-      if (!candidate || candidate.finishReason !== "STOP" || !response.text)
-        throw new GeminiRequestError(
-          "invalid_response",
-          "Gemini returned a blocked or incomplete response. It has not been accepted as a valid assessment.",
-        );
-      let decoded: unknown;
+      const started = Date.now();
+      const attempt: GeminiAttempt = {
+        startedAt: new Date(started).toISOString(),
+        latencyMs: 0,
+        status: "api_error",
+      };
       try {
-        decoded = JSON.parse(response.text);
-      } catch {
-        throw new GeminiRequestError(
-          "invalid_response",
-          "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
-        );
+        const response = await clientFor(env).models.generateContent({
+          model: config.model,
+          contents: options.prompt,
+          config: {
+            ...(options.systemInstruction ? { systemInstruction: options.systemInstruction } : {}),
+            responseMimeType: "application/json",
+            responseJsonSchema: geminiWireSchema(options.schema),
+            maxOutputTokens: options.maxOutputTokens,
+          },
+        });
+        const candidate = response.candidates?.[0];
+        attempt.finishReason = candidate?.finishReason;
+        attempt.inputTokens = response.usageMetadata?.promptTokenCount;
+        attempt.outputTokens = response.usageMetadata?.candidatesTokenCount;
+        attempt.totalTokens = response.usageMetadata?.totalTokenCount;
+        attempt.thoughtTokens = response.usageMetadata?.thoughtsTokenCount;
+        attempt.returnedText = response.text;
+        if (!candidate || candidate.finishReason !== "STOP" || !response.text)
+          throw new GeminiRequestError(
+            "invalid_response",
+            "Gemini returned a blocked or incomplete response. It has not been accepted as a valid assessment.",
+          );
+        let decoded: unknown;
+        try {
+          decoded = JSON.parse(response.text);
+        } catch {
+          throw new GeminiRequestError(
+            "invalid_response",
+            "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
+          );
+        }
+        const parsed = options.schema.safeParse(decoded);
+        if (!parsed.success) {
+          const error = new GeminiRequestError(
+            "invalid_response",
+            "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
+          );
+          error.validationIssues = parsed.error.issues.map((issue) => ({
+            path: issue.path.map(String).join("."),
+            code: issue.code,
+          }));
+          throw error;
+        }
+        attempt.status = "validated";
+        return parsed.data;
+      } catch (cause) {
+        attempt.status = (
+          cause instanceof GeminiRequestError ? cause : sanitizedGeminiError(cause)
+        ).status;
+        throw cause;
+      } finally {
+        attempt.latencyMs = Date.now() - started;
+        options.onAttempt?.(attempt);
       }
-      const parsed = options.schema.safeParse(decoded);
-      if (!parsed.success) {
-        const error = new GeminiRequestError(
-          "invalid_response",
-          "Gemini's response failed structured-output validation. It has not been accepted as a valid assessment.",
-        );
-        error.validationIssues = parsed.error.issues.map((issue) => ({
-          path: issue.path.map(String).join("."),
-          code: issue.code,
-        }));
-        throw error;
-      }
-      return parsed.data;
     },
     env,
     options.retries ?? geminiRequestPolicy(env).maxRetries,

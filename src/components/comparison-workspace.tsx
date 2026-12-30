@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import clsx from "clsx";
+import Link from "next/link";
 import {
   type Inspection,
   type Suggestion,
@@ -341,7 +342,10 @@ export function ComparisonWorkspace({
           )}
           Google Gemini · {model} · Up to six items per batch with server pacing. Text evidence
           only; illustrative photos are not analyzed. Numeric comparisons are deterministic, not AI
-          accuracy.
+          accuracy.{" "}
+          <Link href="/evaluation" className="evaluation-policy-link">
+            View measured evaluation and limitations
+          </Link>
         </p>
       </section>
       {!configured && (

@@ -2,25 +2,26 @@
 
 Application AI provider: Google Gemini through the official `@google/genai` SDK. Model is configurable; current default candidate is `gemini-3.5-flash-lite`. Actual access and evaluation outcomes are recorded separately in VERIFICATION.md. Google API usage terms apply. No AI inspection outputs are hardcoded.
 
-M3 production assessments are genuine Gemini responses. Two recorded real outputs are included under `tests/fixtures/` solely for offline cache/review regression tests, explicitly identified as fixtures and never loaded by the production classifier. Test-only failure/concurrency outputs are not model-quality evidence. The live guard test is opt-in and consumes actual API quota. Formal evaluation remains M5; see [AI.md](AI.md).
+M3 production assessments are genuine Gemini responses. Two recorded real outputs are included under `tests/fixtures/` solely for offline cache/review regression tests, explicitly identified as fixtures and never loaded by the production classifier. Test-only failure/concurrency outputs are not model-quality evidence. The live guard test is opt-in and consumes actual API quota. M5's separate formal evaluation uses fresh real Gemini calls on developer-defined synthetic cases; see [EVALUATION.md](EVALUATION.md) for retained results and semantic limitations.
 
 Development tool: Codex, used to analyze requirements, write and debug code, and execute verification. The initial OpenAI connectivity attempt returned a rate/quota limit; the user then switched the runtime provider to Gemini. OpenAI is not an application dependency or classification provider.
 
-| Component | Purpose | License recorded from distributed package |
-| --- | --- | --- |
-| Next.js, React, React DOM | Application framework and UI | MIT |
-| TypeScript | Static type checking | Apache-2.0 |
-| Tailwind CSS and its PostCSS integration | Styling | MIT |
-| Zod | Domain and AI response validation | MIT |
-| SheetJS Community Edition 0.20.3 | XLSX import | Apache-2.0 |
-| Google Gen AI SDK | Gemini API client | Apache-2.0 |
-| Lucide React | Interface icons | ISC |
-| clsx | Conditional CSS class names | MIT |
-| Vitest | Unit and integration tests | MIT |
-| Playwright | Browser tests | Apache-2.0 |
-| ESLint and Next ESLint configuration | Linting | MIT |
-| Prettier | Source formatting | MIT |
-| Sharp | Decode, orient, resize and reencode uploaded photos; strip metadata | Apache-2.0 |
+| Component                                              | Purpose                                                               | License recorded from distributed package |
+| ------------------------------------------------------ | --------------------------------------------------------------------- | ----------------------------------------- |
+| Next.js, React, React DOM                              | Application framework and UI                                          | MIT                                       |
+| TypeScript                                             | Static type checking                                                  | Apache-2.0                                |
+| Tailwind CSS and its PostCSS integration               | Styling                                                               | MIT                                       |
+| Zod                                                    | Domain and AI response validation                                     | MIT                                       |
+| SheetJS Community Edition 0.20.3                       | XLSX import                                                           | Apache-2.0                                |
+| Google Gen AI SDK                                      | Gemini API client                                                     | Apache-2.0                                |
+| Lucide React                                           | Interface icons                                                       | ISC                                       |
+| clsx                                                   | Conditional CSS class names                                           | MIT                                       |
+| Vitest                                                 | Unit and integration tests                                            | MIT                                       |
+| Playwright                                             | Browser tests                                                         | Apache-2.0                                |
+| ESLint and Next ESLint configuration                   | Linting                                                               | MIT                                       |
+| Prettier                                               | Source formatting                                                     | MIT                                       |
+| Sharp                                                  | Decode, orient, resize and reencode uploaded photos; strip metadata   | Apache-2.0                                |
+| axe-core 4.14.1 (existing transitive development tool) | Automated accessibility checks in Chromium; no runtime app dependency | MPL-2.0                                   |
 
 The lockfile records exact installed versions and integrity metadata. Dependency license files remain in their distributions; no application-wide open-source license is granted. Third-party rights remain with their owners. Additional transitive components are listed by npm in the dependency tree; final release verification will check any additional notice obligations introduced by later milestones.
 

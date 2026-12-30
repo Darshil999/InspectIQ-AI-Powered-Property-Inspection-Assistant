@@ -143,7 +143,7 @@ progress::-moz-progress-bar {
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 1.5px;
-  color: #76847a;
+  color: #566059;
   padding: 9px 10px 15px;
 }
 .walkthrough-room-label > span {
@@ -167,7 +167,7 @@ progress::-moz-progress-bar {
   text-align: left;
   margin-bottom: 5px;
   font-size: 12px;
-  color: #6b7b70;
+  color: #556259;
 }
 .walkthrough-room > span {
   display: flex;
@@ -198,7 +198,7 @@ progress::-moz-progress-bar {
   border-top: 1px solid #e0e6e1;
   font-size: 10px;
   line-height: 1.9;
-  color: #78887b;
+  color: #545f56;
 }
 .room-legend > svg {
   margin-top: 3px;
@@ -247,7 +247,7 @@ progress::-moz-progress-bar {
   border-radius: 7px;
   padding: 11px 12px;
   background: #fff;
-  color: #75867a;
+  color: #556159;
   font-size: 11px;
   white-space: nowrap;
   min-height: 42px;
@@ -274,7 +274,7 @@ progress::-moz-progress-bar {
   display: block;
   font-size: 9px;
   letter-spacing: 1.4px;
-  color: #6b7d6f;
+  color: #516054;
   margin-bottom: 8px;
 }
 .observation-heading h3 {
@@ -327,7 +327,7 @@ progress::-moz-progress-bar {
 .baseline-reference .eyebrow {
   font-size: 8px;
   letter-spacing: 1px;
-  color: #70826d;
+  color: #556353;
   display: block;
   margin: 0 0 7px;
 }
@@ -341,14 +341,14 @@ progress::-moz-progress-bar {
 .baseline-reference strong > span {
   font-size: 10px;
   font-weight: 400;
-  color: #71846e;
+  color: #526050;
   border-left: 1px solid #d8e2d5;
   padding-left: 10px;
   margin-left: 10px;
 }
 .baseline-reference p {
   font-size: 11px;
-  color: #71816c;
+  color: #566252;
   margin-top: 6px;
   line-height: 1.8;
 }
@@ -375,12 +375,12 @@ progress::-moz-progress-bar {
 .rating-fieldset legend > span {
   font-size: 10px;
   font-weight: 400;
-  color: #7b8a7d;
+  color: #566058;
 }
 .form-help {
   font-size: 11px;
   line-height: 1.8;
-  color: #718172;
+  color: #566257;
   margin: 8px 0 14px;
 }
 .condition-options {
@@ -402,7 +402,7 @@ progress::-moz-progress-bar {
   min-height: 83px;
   padding: 14px 6px;
   cursor: pointer;
-  color: #6b7d6e;
+  color: #516054;
   transition:
     border-color 0.15s,
     background 0.15s;
@@ -490,7 +490,7 @@ progress::-moz-progress-bar {
   display: block;
   font-size: 10px;
   line-height: 1.7;
-  color: #7d8b75;
+  color: #586051;
   margin-top: 4px;
 }
 .observation-note-label {
@@ -506,7 +506,7 @@ progress::-moz-progress-bar {
 .observation-note-label > span {
   font-size: 10px;
   font-weight: 400;
-  color: #80917e;
+  color: #556054;
 }
 .observation-form textarea {
   display: block;
@@ -530,7 +530,7 @@ progress::-moz-progress-bar {
   gap: 15px;
   font-size: 9px;
   line-height: 1.8;
-  color: #7f907b;
+  color: #546052;
   margin-top: 8px;
 }
 .note-footer > span:last-child {
@@ -583,7 +583,7 @@ progress::-moz-progress-bar {
 .sample-photo-kit p {
   font-size: 10px;
   line-height: 1.9;
-  color: #698389;
+  color: #4c6064;
   margin-top: 6px;
 }
 .sample-photo-kit .text-button {
@@ -615,12 +615,12 @@ progress::-moz-progress-bar {
 .subsection-heading p {
   font-size: 10px;
   line-height: 1.8;
-  color: #7b8d7d;
+  color: #566258;
   margin-top: 7px;
 }
 .badge-neutral {
   background: #f2f5f3;
-  color: #718477;
+  color: #526057;
   border: 1px solid #e5ebe6;
   font-size: 9px;
   letter-spacing: 0;
@@ -656,7 +656,7 @@ progress::-moz-progress-bar {
 }
 .photo-phase-heading > span {
   font-size: 9px;
-  color: #7f9182;
+  color: #546057;
 }
 .photo-empty {
   display: flex;
@@ -740,11 +740,11 @@ progress::-moz-progress-bar {
 .photo-card figcaption p {
   font-size: 10px;
   line-height: 1.8;
-  color: #71856f;
+  color: #526050;
 }
 .photo-credit {
   font-size: 8px;
-  color: #778e78;
+  color: #536354;
   margin-top: 7px;
 }
 .photo-remove {
@@ -753,7 +753,7 @@ progress::-moz-progress-bar {
   gap: 5px;
   border: 0;
   background: none;
-  color: #9c705c;
+  color: #785545;
   font-size: 9px;
   min-height: 31px;
   margin-top: 4px;
@@ -782,7 +782,7 @@ progress::-moz-progress-bar {
 }
 .photo-upload-actions > span {
   font-size: 9px;
-  color: #8b9c87;
+  color: #546052;
   margin-left: auto;
 }
 .photo-disclosure {
@@ -791,7 +791,7 @@ progress::-moz-progress-bar {
   gap: 7px;
   font-size: 9px;
   line-height: 1.9;
-  color: #7c8e7a;
+  color: #535f51;
   margin: 13px 0 5px;
 }
 .photo-disclosure > svg {
@@ -828,13 +828,13 @@ progress::-moz-progress-bar {
   align-items: center;
   gap: 7px;
   font-size: 10px;
-  color: #5e8264;
+  color: #47634c;
   line-height: 1.7;
 }
 .save-state small {
   display: block;
   font-size: 8px;
-  color: #81937e;
+  color: #566254;
 }
 .save-state.unsaved {
   color: #a18141;
@@ -853,7 +853,7 @@ progress::-moz-progress-bar {
 }
 .walkthrough-pagination > span {
   font-size: 10px;
-  color: #7c907d;
+  color: #536054;
 }
 .walkthrough-pagination .text-button {
   font-size: 10px;

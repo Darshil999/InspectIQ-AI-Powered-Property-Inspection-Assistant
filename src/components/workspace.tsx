@@ -784,6 +784,9 @@ export function Workspace({
                       {accessError && <p className="access-message access-error">{accessError}</p>}
                     </div>
                     <small className="ai-model">Model: {aiConfiguration.model}</small>
+                    <Link className="evaluation-entry" href="/evaluation">
+                      <ShieldCheck size={16} /> View measured AI evaluation <ArrowRight size={14} />
+                    </Link>
                   </section>
                 </div>
               </div>

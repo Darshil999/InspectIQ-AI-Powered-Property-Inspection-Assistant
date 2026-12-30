@@ -12,10 +12,11 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "ai:check": "node scripts/check-ai.mjs"
+    "ai:check": "node scripts/check-ai.mjs",
+    "eval:live": "vitest run --config eval/vitest.config.ts"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
   },
   "dependencies": {
     "@google/genai": "3.12.0",

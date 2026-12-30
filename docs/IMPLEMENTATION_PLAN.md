@@ -1,6 +1,6 @@
 # InspectIQ: requirements and implementation plan
 
-Status: M1-M3 approved by the user; authorized M4 implementation is complete and awaiting review/manual commit. M5 is not authorized. The user explicitly forbids auto-approving pending assessments; final-report tests use isolated, visibly marked verification-only decisions. The genuine inspection still has 19 pending reviews and zero human decisions. Stop after every milestone for explicit authorization of the next milestone.
+Status: M1-M4 approved by the user; authorized M5 implementation is complete and awaiting review/manual commit. M6 is not authorized. The user explicitly forbids changing/auto-approving genuine assessments or human decisions; evaluation and tests are isolated. The genuine inspection still has 19 pending reviews and zero human decisions. Stop after every milestone for explicit authorization of the next milestone.
 
 Updated December 29, 2026, approximately 6:56 p.m. Eastern Time after approval. The deadline is December 30 at noon ET, leaving approximately 17 hours 4 minutes when implementation began. The six milestones include explicit user review/commit pauses. Recalculate time after each pause and preserve the mandatory workflow and submission buffer. A 20/20 score is a design target, not a predicted or guaranteed result.
 
@@ -250,6 +250,12 @@ Suggested M3 commit message after manual review: `feat: add evidence-grounded Ge
 M4 checkpoint, December 30 at approximately 12:10 a.m. ET: approximately **11 hours 50 minutes** remain before the strict noon deadline. Original M5-M6 estimates total **3 hours 45 minutes**, leaving approximately **8 hours 5 minutes** for review pauses, uncertainty, genuine human decisions, recording and submission. Keep the 9 a.m. feature-freeze and 11:30 a.m. submission targets; recalculate when M5 is authorized. The report workspace, draft/final gates, self-contained images, human correction output, exceptions and offline/print verification are complete. No genuine review was approved by the agent; the user can complete the per-item pending queue before generating the submission report. Formal AI evaluation remains M5; the finished reviewed submission artifact and final hand-in remain M6.
 
 Suggested M4 commit message after manual review: `feat: add portable inspection reports and completion checks`.
+
+M5 checkpoint, December 30 at approximately **12:50 a.m. ET**: about **11 hours 10 minutes** remain before the strict noon deadline. The original M6 estimate is **75 minutes**, leaving approximately **9 hours 55 minutes** for review pauses, genuine human decisions, recording, uploading and manual submission. Retain the 9 a.m. feature-freeze and 11:30 a.m. submission targets; recalculate after the next authorization. M5 completed the single preregistered live evaluation (15 cases, 13 sent to Gemini), honest category/semantic results, evaluation view/downloads, contrast/keyboard refinements, 15-page optimized verification report and comprehensive checks. It did not approve genuine reviews or start final submission preparation.
+
+M5's measured synthetic results are 9/9 clear labels, 4/4 live edge handling and 2/2 separate deterministic exclusions, with 12/13 strict developer semantic reviews passing. One label-correct fan rationale asserted an unverified wear mechanism; age wording was imprecise in two rationales. No prompt tuning/favorable rerun occurred. These are developer-defined references, not official ground truth or production accuracy. Details, frozen cases, raw results and limitations are in `docs/EVALUATION.md` and `eval/`.
+
+Suggested M5 commit message after manual review: `feat: add formal Gemini evaluation and refine accessibility and reports`.
 
 ## 11. Demonstration outline: target 2 minutes 50 seconds
 

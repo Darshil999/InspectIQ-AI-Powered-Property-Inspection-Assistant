@@ -1,0 +1,9 @@
+{
+  "datasetVersion": "inspectiq-synthetic-v1",
+  "casesSha256": "5db0c49d30aa2ea91a5549ad4bb5f5a96d99a37cd76c82d8c548dbfc29057685",
+  "promptVersion": "inspectiq-classification-v2",
+  "instructionsSha256": "e048f7a7612a9d4375099a02f1ce1765e7f8c12e14f8e89eef11df36f2e25656",
+  "frozenAt": "2026-12-30T05:21:01.700Z",
+  "referenceAuthority": "Developer-defined synthetic expectations, not organizer answers or expert-validated ground truth.",
+  "policy": "One ordered pass; bounded transient retries only; no retry for invalid output or to improve score. Preserve all attempts. Expected answers never sent to Gemini."
+}

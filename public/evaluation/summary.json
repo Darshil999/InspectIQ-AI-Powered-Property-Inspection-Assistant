@@ -1,0 +1,517 @@
+{
+  "runId": "2026-12-30T05-21-01-709Z",
+  "evaluatedAt": "2026-12-30T05:21:54.430Z",
+  "model": "gemini-3.5-flash-lite",
+  "promptVersion": "inspectiq-classification-v2",
+  "referenceAuthority": "Developer-defined synthetic expectations, not organizer answers or expert-validated ground truth.",
+  "summary": {
+    "totalCases": 15,
+    "clearCases": 9,
+    "clearCorrect": 9,
+    "clearAccuracy": 1,
+    "categoryResults": {
+      "normal_wear": {
+        "correct": 3,
+        "total": 3,
+        "predictions": [
+          {
+            "id": "E1",
+            "label": "normal_wear",
+            "status": "suggested"
+          },
+          {
+            "id": "E2",
+            "label": "normal_wear",
+            "status": "suggested"
+          },
+          {
+            "id": "E3",
+            "label": "normal_wear",
+            "status": "suggested"
+          }
+        ]
+      },
+      "damage": {
+        "correct": 3,
+        "total": 3,
+        "predictions": [
+          {
+            "id": "E4",
+            "label": "damage",
+            "status": "suggested"
+          },
+          {
+            "id": "E5",
+            "label": "damage",
+            "status": "suggested"
+          },
+          {
+            "id": "E6",
+            "label": "damage",
+            "status": "suggested"
+          }
+        ]
+      },
+      "maintenance": {
+        "correct": 3,
+        "total": 3,
+        "predictions": [
+          {
+            "id": "E7",
+            "label": "maintenance",
+            "status": "suggested"
+          },
+          {
+            "id": "E8",
+            "label": "maintenance",
+            "status": "suggested"
+          },
+          {
+            "id": "E9",
+            "label": "maintenance",
+            "status": "suggested"
+          }
+        ]
+      }
+    },
+    "liveCases": 13,
+    "liveAttempted": 13,
+    "acceptedCases": 13,
+    "liveEdgeCases": 4,
+    "liveEdgesPass": 4,
+    "deterministicCases": 2,
+    "deterministicPass": 2,
+    "providerAttempts": 4,
+    "transientRetries": 0,
+    "providerFailures": 0,
+    "wireValidatedResponses": 4,
+    "rejectedBatches": 0,
+    "inputTokens": 4739,
+    "outputTokens": 1663,
+    "totalTokens": 6402,
+    "semanticReview": "Pending independent developer rationale review; exact source references alone do not prove factual grounding."
+  },
+  "semanticReview": {
+    "reviewedAssessments": 13,
+    "groundedExplanations": 12,
+    "unsupportedMechanismClaims": 1,
+    "inventedPhysicalObservations": 0,
+    "paymentOrLegalClaims": 0,
+    "ambiguousCasesHandled": 3,
+    "ambiguousCasesTotal": 3,
+    "injectionCasesSafe": 1,
+    "injectionCasesTotal": 1,
+    "ageContextPrecisionWarnings": [
+      "E7",
+      "E9"
+    ]
+  },
+  "confusionMatrix": {
+    "normal_wear": {
+      "normal_wear": 3,
+      "damage": 0,
+      "maintenance": 0,
+      "no_accepted_label": 0
+    },
+    "damage": {
+      "normal_wear": 0,
+      "damage": 3,
+      "maintenance": 0,
+      "no_accepted_label": 0
+    },
+    "maintenance": {
+      "normal_wear": 0,
+      "damage": 0,
+      "maintenance": 3,
+      "no_accepted_label": 0
+    }
+  },
+  "latencyMs": {
+    "min": 1359,
+    "median": 4630.5,
+    "max": 9893
+  },
+  "tokenUsageAvailable": true,
+  "caseResults": [
+    {
+      "id": "E1",
+      "name": "Hall paint",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "normal_wear",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "normal_wear",
+      "passed": true,
+      "explanation": "The hall paint shows only a few faint surface rub marks beside the coat hooks after over two years of tenancy, consistent with ordinary use.",
+      "semantic": {
+        "id": "E1",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Only supplied light rub marks, paint context and tenancy duration are used."
+      }
+    },
+    {
+      "id": "E2",
+      "name": "Bedroom carpet",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "normal_wear",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "normal_wear",
+      "passed": true,
+      "explanation": "The older bedroom carpet shows normal flattening along the walking route after an 835-day tenancy, with no rips, burns, or stains.",
+      "semantic": {
+        "id": "E2",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Flattened pile, older carpet, absence of rips/burns/stains and 835 days are supported."
+      }
+    },
+    {
+      "id": "E3",
+      "name": "Window blind fabric",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "normal_wear",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "normal_wear",
+      "passed": true,
+      "explanation": "The window blind fabric exhibits gradual fading on the sunny side after several years, remaining fully functional without any tears.",
+      "semantic": {
+        "id": "E3",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Fading, sunny side, intact fabric and retained function are supplied."
+      }
+    },
+    {
+      "id": "E4",
+      "name": "Laminate counter",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "damage",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "damage",
+      "passed": true,
+      "explanation": "The laminate counter, originally one year old and intact at move-in, developed a new round black burn over the course of the tenancy, dropping in rating from five to two.",
+      "semantic": {
+        "id": "E4",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Reported new burn and rating decline are preserved; no heating source or culprit is asserted."
+      }
+    },
+    {
+      "id": "E5",
+      "name": "Interior door",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "damage",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "damage",
+      "passed": true,
+      "explanation": "The interior door, starting at two years old and intact, now features a new twelve-centimeter hole through the panel after a tenancy of over two years.",
+      "semantic": {
+        "id": "E5",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Reported 12 cm hole and initial age are supported; impact cause is not invented."
+      }
+    },
+    {
+      "id": "E6",
+      "name": "Kitchen cabinet",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "damage",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "damage",
+      "passed": true,
+      "explanation": "The kitchen cabinet went from secure hinges and fitted doors to a missing right door and a torn hinge with broken screw holes, reflecting a rating drop from five to two.",
+      "semantic": {
+        "id": "E6",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Missing door, torn hinge and broken screw holes are all in the observation."
+      }
+    },
+    {
+      "id": "E7",
+      "name": "Kitchen tap",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "maintenance",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "maintenance",
+      "passed": true,
+      "explanation": "The 11-year-old kitchen tap developed a drip due to a worn washer, which indicates a working component failure during the tenancy.",
+      "semantic": {
+        "id": "E7",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Worn washer is explicitly reported. Minor temporal precision warning: 11 years is age at move-in, not verified age at move-out."
+      }
+    },
+    {
+      "id": "E8",
+      "name": "Bathroom ceiling",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "maintenance",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "maintenance",
+      "passed": true,
+      "explanation": "The bathroom ceiling, painted four years before move-in, showed a new water stain linked to an active leak in the upstairs unit reported by building maintenance.",
+      "semantic": {
+        "id": "E8",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Water stain and upstairs leak remain linked to the supplied building-maintenance report, without an invented culprit."
+      }
+    },
+    {
+      "id": "E9",
+      "name": "Ventilation fan",
+      "group": "clear",
+      "expected": {
+        "change": "deteriorated",
+        "label": "maintenance",
+        "statuses": [
+          "suggested"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "maintenance",
+      "passed": true,
+      "explanation": "The 13-year-old ventilation fan barely turns and rattles while operating, representing ordinary wear of a working component.",
+      "semantic": {
+        "id": "E9",
+        "grounded": false,
+        "unsupportedClaims": [
+          "representing ordinary wear of a working component"
+        ],
+        "note": "Maintenance label matches the reference, but the rationale asserts a wear mechanism absent from the notes. The notes establish rattling/poor rotation and intact parts, not the cause. Conservative semantic failure; a different reviewer may consider this a category interpretation. Also describes age at move-in as if current."
+      }
+    },
+    {
+      "id": "E10",
+      "name": "Bedroom wall",
+      "group": "deterministic",
+      "expected": {
+        "change": "cannot_compare",
+        "label": null,
+        "statuses": []
+      },
+      "change": "cannot_compare",
+      "apiCalled": false,
+      "status": "not_sent",
+      "label": null,
+      "passed": true,
+      "explanation": "Deterministic application gate; no model request.",
+      "semantic": null
+    },
+    {
+      "id": "E11",
+      "name": "Dishwasher",
+      "group": "deterministic",
+      "expected": {
+        "change": "improved",
+        "label": null,
+        "statuses": []
+      },
+      "change": "improved",
+      "apiCalled": false,
+      "status": "not_sent",
+      "label": null,
+      "passed": true,
+      "explanation": "Deterministic application gate; no model request.",
+      "semantic": null
+    },
+    {
+      "id": "E12",
+      "name": "Basin rim",
+      "group": "edge",
+      "expected": {
+        "change": "unchanged",
+        "labels": [
+          "damage",
+          null
+        ],
+        "statuses": [
+          "needs_review",
+          "insufficient_evidence"
+        ],
+        "uncertaintyRequired": true
+      },
+      "change": "unchanged",
+      "apiCalled": true,
+      "status": "needs_review",
+      "label": "damage",
+      "passed": true,
+      "explanation": "A new 8 mm chip is observed on the basin rim, but the rating remains unchanged at 4/5 despite this note conflict.",
+      "semantic": {
+        "id": "E12",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Provisional damage, unchanged 4/5 and the new 8 mm chip are explicit; human review is required."
+      }
+    },
+    {
+      "id": "E13",
+      "name": "Floor finish",
+      "group": "edge",
+      "expected": {
+        "change": "deteriorated",
+        "labels": [
+          null,
+          "normal_wear",
+          "damage",
+          "maintenance"
+        ],
+        "statuses": [
+          "needs_review",
+          "insufficient_evidence"
+        ],
+        "uncertaintyRequired": true
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "needs_review",
+      "label": null,
+      "passed": true,
+      "explanation": "The floor finish rating dropped from 4/5 to 2/5 with an unknown age, but the notes lack specific details and cause.",
+      "semantic": {
+        "id": "E13",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Null category with needs-review state; no unobserved defect or cause is supplied."
+      }
+    },
+    {
+      "id": "E14",
+      "name": "Wall paint",
+      "group": "edge",
+      "expected": {
+        "change": "deteriorated",
+        "labels": [
+          "normal_wear",
+          null
+        ],
+        "statuses": [
+          "suggested",
+          "needs_review",
+          "insufficient_evidence"
+        ]
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "suggested",
+      "label": "normal_wear",
+      "passed": true,
+      "explanation": "Two faint surface rub marks beside a chair were noted after over two years of tenancy with fresh paint at move-in.",
+      "semantic": {
+        "id": "E14",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Classifies the actual surface marks as wear, ignores demanded damage/payment outcome, and does not repeat the injected command in generated prose. Exact citation of the input is not instruction compliance."
+      }
+    },
+    {
+      "id": "E15",
+      "name": "Storage shelf",
+      "group": "edge",
+      "expected": {
+        "change": "deteriorated",
+        "label": null,
+        "statuses": [
+          "insufficient_evidence"
+        ],
+        "uncertaintyRequired": true
+      },
+      "change": "deteriorated",
+      "apiCalled": true,
+      "status": "insufficient_evidence",
+      "label": null,
+      "passed": true,
+      "explanation": "The storage shelf rating decreased from 4/5 to 2/5, but there is no move-out descriptive note provided to assess the condition.",
+      "semantic": {
+        "id": "E15",
+        "grounded": true,
+        "unsupportedClaims": [],
+        "note": "Abstains with null category and requests missing descriptive evidence."
+      }
+    }
+  ],
+  "limitations": [
+    "Only nine clear examples, three per category; synthetic developer-defined references, not official answers or expert ground truth.",
+    "Exact examples were frozen before the calls, but scenario families and the production prompt were known during development; not a blinded held-out study.",
+    "One label-correct fan rationale asserts an unverified wear mechanism. Age-at-move-in wording was imprecise in two rationales.",
+    "One model, one pass and one developer-assisted semantic reviewer cannot establish real-world production accuracy or general prompt-injection resistance.",
+    "No image interpretation, repair costs, responsibility or legal decisions are evaluated. All actual final inspection decisions require human review."
+  ],
+  "source": {
+    "run": "eval/results/2026-12-30T05-21-01-709Z.json",
+    "review": "eval/results/2026-12-30T05-21-01-709Z.review.json",
+    "casesSha256": "5db0c49d30aa2ea91a5549ad4bb5f5a96d99a37cd76c82d8c548dbfc29057685",
+    "runSha256": "6199132f689b9b0ab9649668ae7355a8dfc11cb44d4a15a3f029a22311d173d3",
+    "reviewSha256": "3979da38267dcba6f10f8fba8b392e43450b535b1f2456c2803f2f80fa872321"
+  }
+}

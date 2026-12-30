@@ -60,7 +60,7 @@
   background: #f0f4f2;
 }
 .change-deteriorated {
-  color: #a25f35;
+  color: #884f2c;
 }
 .change-improved {
   color: #26724f;
@@ -151,7 +151,7 @@
   grid-column: 1/-1;
   font-size: 11px;
   margin-top: -8px;
-  color: #78847c;
+  color: #58605b;
 }
 .comparison-notice {
   display: flex;
@@ -258,7 +258,7 @@
 }
 .comparison-list-heading > span {
   font-size: 11px;
-  color: #819087;
+  color: #56605a;
 }
 .comparison-item {
   display: flex;
@@ -285,7 +285,7 @@
 }
 .comparison-item-number {
   font-size: 10px;
-  color: #8e9c93;
+  color: #57605a;
   background: #f5f7f5;
   padding: 3px 4px;
   border-radius: 4px;
@@ -300,7 +300,7 @@
 }
 .comparison-item-copy > small {
   font-size: 10px;
-  color: #7b8d81;
+  color: #56625a;
 }
 .comparison-item-copy > strong {
   font-size: 13px;
@@ -344,7 +344,7 @@
 }
 .mini-review.pending {
   background: #fbf2df;
-  color: #937128;
+  color: #765a1e;
 }
 .mini-review.corrected {
   background: #e8f0fa;
@@ -355,7 +355,7 @@
   color: #a34c43;
 }
 .mini-review.neutral {
-  color: #8b968e;
+  color: #58605b;
   background: #f5f6f5;
 }
 .comparison-list-empty {
@@ -391,7 +391,7 @@
   font-size: 9px;
   letter-spacing: 1.3px;
   margin-bottom: 8px;
-  color: #718677;
+  color: #526157;
 }
 .comparison-detail-heading h2 {
   font-size: 24px;
@@ -461,7 +461,7 @@
 }
 .condition-evidence-label > span {
   font-size: 10px;
-  color: #8b978e;
+  color: #58605b;
 }
 .condition-value {
   display: flex;
@@ -479,12 +479,12 @@
 .condition-value small {
   font-size: 15px;
   letter-spacing: 0;
-  color: #9baa9f;
+  color: #576058;
   font-weight: 400;
 }
 .condition-value > span {
   font-size: 12px;
-  color: #617c69;
+  color: #4d6354;
 }
 .condition-note {
   padding: 0 15px;
@@ -504,7 +504,7 @@
   border-top: 1px solid #e6ede7;
   font-size: 10px;
   line-height: 1.6;
-  color: #78917e;
+  color: #506054;
   margin-top: auto;
 }
 .evidence-provenance svg {
@@ -519,7 +519,7 @@
   gap: 10px;
   flex-wrap: wrap;
   font-size: 11px;
-  color: #839187;
+  color: #58605a;
 }
 .comparison-context > span {
   display: flex;
@@ -621,7 +621,7 @@
 }
 .ai-source-badge {
   font-size: 9px;
-  color: #708c79;
+  color: #4d6154;
   text-align: right;
   line-height: 1.5;
 }
@@ -644,7 +644,7 @@
   padding: 5px 7px;
   background: #e6f1e9;
   border-radius: 5px;
-  color: #5b7d65;
+  color: #486450;
 }
 .assessment-status.uncertain {
   background: #fcf1d9;
@@ -685,7 +685,7 @@
   font-size: 10px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #738b79;
+  color: #506054;
   font-weight: 600;
   margin: 0 0 3px;
 }
@@ -699,7 +699,7 @@
 .assessment-evidence blockquote > span {
   font-size: 9px;
   display: block;
-  color: #8b9d90;
+  color: #546058;
   margin-bottom: 3px;
 }
 .assessment-evidence blockquote p {
@@ -721,7 +721,7 @@
 .assessment-meta > span {
   font-size: 8px;
   line-height: 1.7;
-  color: #83988a;
+  color: #546058;
   overflow-wrap: anywhere;
 }
 .assessment-meta .text-button {
@@ -783,7 +783,7 @@
 .review-state-badge {
   font-size: 9px;
   background: #f9f2e4;
-  color: #937534;
+  color: #715927;
   padding: 5px 7px;
   border-radius: 5px;
   text-align: right;
@@ -795,7 +795,7 @@
 }
 .review-state-badge.corrected {
   background: #eaf0fa;
-  color: #5b78a2;
+  color: #3e5b82;
 }
 .review-form {
   padding: 17px 19px 19px;
@@ -804,7 +804,7 @@
 }
 .review-form > p {
   font-size: 12px;
-  color: #7d8d81;
+  color: #545e56;
   line-height: 1.8;
   margin: 0;
 }
@@ -847,7 +847,7 @@
 .review-form-actions small {
   font-size: 10px;
   max-width: 230px;
-  color: #859789;
+  color: #546058;
   line-height: 1.7;
 }
 .review-form-actions .button {
@@ -879,7 +879,7 @@
 }
 .saved-human-decision small {
   font-size: 10px;
-  color: #8a9b8e;
+  color: #526758;
   display: block;
 }
 .saved-human-decision .text-button {
@@ -907,7 +907,7 @@
 }
 .comparison-photos > summary small {
   font-size: 10px;
-  color: #8a9b8c;
+  color: #545f55;
 }
 .comparison-photos .photo-manager > .subsection-heading {
   display: none;

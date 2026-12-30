@@ -14,6 +14,7 @@ import {
   geminiRequestPolicy,
   requestGeminiJson,
   GeminiRequestError,
+  type GeminiAttempt,
 } from "./gemini";
 import { inspectionStore, isStoreError } from "./store";
 import { evidenceHash } from "./evidence";
@@ -74,7 +75,10 @@ export function resolveEvidenceReferences(
     }),
   };
 }
-export async function generateClassifications(inputs: ItemEvidence[]) {
+export async function generateClassifications(
+  inputs: ItemEvidence[],
+  options: { onAttempt?: (attempt: GeminiAttempt) => void } = {},
+) {
   const catalog = evidenceCatalog(inputs);
   const schema = z.object({
     assessments: z
@@ -107,6 +111,7 @@ export async function generateClassifications(inputs: ItemEvidence[]) {
     }),
     schema,
     maxOutputTokens: 8192,
+    onAttempt: options.onAttempt,
   });
   return resolveEvidenceReferences(output, inputs);
 }

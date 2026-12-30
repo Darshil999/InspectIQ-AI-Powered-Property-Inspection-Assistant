@@ -36,6 +36,49 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("Gemini structured-output trust boundary", () => {
+  it("records opt-in usage and latency while preserving the validated result", async () => {
+    transport.generate.mockResolvedValue({
+      text: '{"ready":true}',
+      candidates: [{ finishReason: "STOP" }],
+      usageMetadata: { promptTokenCount: 20, candidatesTokenCount: 8, totalTokenCount: 28 },
+    });
+    const attempts: unknown[] = [];
+    expect(
+      await requestGeminiJson({
+        prompt: "Test input",
+        schema,
+        maxOutputTokens: 100,
+        env,
+        onAttempt: (a) => attempts.push(a),
+      }),
+    ).toEqual({ ready: true });
+    expect(attempts).toEqual([
+      expect.objectContaining({
+        status: "validated",
+        inputTokens: 20,
+        outputTokens: 8,
+        totalTokens: 28,
+        latencyMs: expect.any(Number),
+      }),
+    ]);
+  });
+  it("records sanitized failed attempts without retaining raw credential-bearing errors", async () => {
+    transport.generate.mockRejectedValue(
+      new ApiError({ status: 503, message: "fictional-private-key-bearing-error" }),
+    );
+    const attempts: unknown[] = [];
+    await expect(
+      requestGeminiJson({
+        prompt: "Test input",
+        schema,
+        maxOutputTokens: 100,
+        env,
+        onAttempt: (a) => attempts.push(a),
+      }),
+    ).rejects.toMatchObject({ status: "connection_error" });
+    expect(attempts).toEqual([expect.objectContaining({ status: "connection_error" })]);
+    expect(JSON.stringify(attempts)).not.toContain("fictional-private-key-bearing-error");
+  });
   it("simplifies provider decoding constraints while retaining local range validation", () => {
     const strict = z.object({
       count: z.number().int().positive().max(10),

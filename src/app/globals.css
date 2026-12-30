@@ -2,12 +2,13 @@
 @import "./inspection.css";
 @import "./comparison.css";
 @import "./report.css";
+@import "./evaluation.css";
 
 :root {
   --canvas: #f6f7f9;
   --surface: #fff;
   --ink: #202d32;
-  --muted: #768187;
+  --muted: #56636a;
   --green: #176b5b;
   --green-dark: #105447;
   --border: #e6e9eb;
@@ -30,7 +31,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 button,
@@ -40,14 +43,17 @@ input {
 }
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
   outline: 3px solid #269b88;
 }
 button {
   cursor: pointer;
 }
 button:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.58;
 }
 a {
@@ -106,7 +112,7 @@ a svg {
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 1.7px;
-  color: #68776e;
+  color: #535f58;
   margin-top: 3px;
 }
 .brand-mark {
@@ -158,7 +164,7 @@ a svg {
 }
 .nav-label {
   font-size: 11px;
-  color: #8b9599;
+  color: #586061;
   letter-spacing: 1.4px;
   font-weight: 600;
   margin: 29px 12px 12px;
@@ -177,7 +183,7 @@ a svg {
   gap: 11px;
   min-height: 45px;
   padding: 10px 12px;
-  color: #778288;
+  color: #575f63;
   text-align: left;
   font-size: 14px;
   font-weight: 500;
@@ -249,7 +255,7 @@ a svg {
   align-items: center;
   margin-top: 18px;
   font-size: 11px;
-  color: #83908a;
+  color: #58605c;
 }
 .main-shell {
   margin-left: 244px;
@@ -272,7 +278,7 @@ a svg {
   font-size: 13px;
 }
 .breadcrumb > span {
-  color: #68776e;
+  color: #535f58;
 }
 .breadcrumb > svg {
   color: #adb3b7;
@@ -287,7 +293,7 @@ a svg {
 }
 .fictional-badge {
   font-size: 12px;
-  color: #6d7e75;
+  color: #536059;
   background: #f3f7f4;
   border: 1px solid #e4ede6;
   padding: 5px 9px;
@@ -298,7 +304,7 @@ a svg {
   height: 30px;
   border-radius: 50%;
   background: #f2e9d9;
-  color: #8c7452;
+  color: #705c41;
   display: grid;
   place-items: center;
   font-size: 12px;
@@ -320,7 +326,7 @@ a svg {
   font-size: 11px;
   letter-spacing: 1.6px;
   font-weight: 650;
-  color: #68776e;
+  color: #535f58;
   margin-bottom: 10px;
 }
 .page-heading h1 {
@@ -432,7 +438,7 @@ a svg {
 }
 .badge-green {
   background: #e3eee2;
-  color: #4f7552;
+  color: #456647;
   font-size: 10px;
   letter-spacing: 1px;
 }
@@ -561,7 +567,7 @@ a svg {
 }
 .stat-label {
   font-size: 13px;
-  color: #78848a;
+  color: #586064;
   margin-right: 45px;
 }
 .stat-card > strong {
@@ -573,7 +579,7 @@ a svg {
 }
 .stat-card > small {
   font-size: 12px;
-  color: #68776e;
+  color: #535f58;
 }
 .content-columns {
   display: grid;
@@ -634,7 +640,7 @@ a svg {
 .panel-empty p {
   font-size: 13px;
   line-height: 1.8;
-  color: #68776e;
+  color: #535f58;
 }
 .room-grid {
   display: grid;
@@ -663,7 +669,7 @@ a svg {
   right: 12px;
   top: 16px;
   font-size: 12px;
-  color: #68776e;
+  color: #535f58;
 }
 .room-card > strong {
   font-size: 14px;
@@ -671,7 +677,7 @@ a svg {
 }
 .room-card > span:not(.room-number):not(.room-card-footer) {
   font-size: 12px;
-  color: #68776e;
+  color: #535f58;
   margin-top: 6px;
 }
 .room-card-footer {
@@ -684,7 +690,7 @@ a svg {
   padding-top: 10px;
   width: 100%;
   font-size: 11px;
-  color: #859a8d;
+  color: #54625a;
 }
 .room-card-footer > span {
   display: flex;
@@ -692,7 +698,7 @@ a svg {
   gap: 5px;
 }
 .room-card-footer .room-warning {
-  color: #a17b3e;
+  color: #765a2c;
 }
 .workflow-panel {
   margin-top: 21px;
@@ -703,7 +709,7 @@ a svg {
 }
 .workflow-panel > .eyebrow {
   font-size: 10px;
-  color: #68776e;
+  color: #535f58;
 }
 .workflow-steps {
   display: grid;
@@ -723,7 +729,7 @@ a svg {
   place-items: center;
   border-radius: 50%;
   font-size: 11px;
-  color: #99a59d;
+  color: #59605c;
   background: white;
   margin-bottom: 12px;
 }
@@ -738,7 +744,7 @@ a svg {
 .workflow-step p {
   font-size: 11px;
   line-height: 1.7;
-  color: #68776e;
+  color: #535f58;
   margin-top: 6px;
 }
 .secondary-column {
@@ -789,7 +795,7 @@ a svg {
 }
 .upload-zone small {
   font-size: 11px;
-  color: #68776e;
+  color: #535f58;
 }
 .or-divider {
   display: flex;
@@ -797,7 +803,7 @@ a svg {
   gap: 8px;
   white-space: nowrap;
   font-size: 11px;
-  color: #68776e;
+  color: #535f58;
   margin: 16px 0;
 }
 .or-divider span {
@@ -811,7 +817,7 @@ a svg {
   justify-content: center;
   align-items: center;
   font-size: 11px;
-  color: #7b9584;
+  color: #4e6054;
   margin: 14px 0;
 }
 .download-link:hover {
@@ -820,7 +826,7 @@ a svg {
 .import-fineprint {
   font-size: 11px;
   line-height: 1.8;
-  color: #68776e;
+  color: #535f58;
   border-top: 1px solid #edf0eb;
   padding-top: 12px;
 }
@@ -830,7 +836,7 @@ a svg {
   align-items: flex-start;
   gap: 6px;
   margin-top: 10px;
-  color: #70917a;
+  color: #496051;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
@@ -885,7 +891,7 @@ a svg {
 .ai-model {
   display: block;
   font-size: 10px;
-  color: #68776e;
+  color: #535f58;
   margin-top: 11px;
 }
 .access-message {
@@ -923,7 +929,7 @@ a svg {
 .notice-warning {
   background: #fff9eb;
   border-color: #f0e5c7;
-  color: #8c7238;
+  color: #705b2c;
 }
 .notice > button {
   margin-left: auto;
@@ -977,7 +983,7 @@ a svg {
 .records-property > div > span {
   font-size: 12px;
   display: block;
-  color: #8c9890;
+  color: #59605c;
   margin-top: 6px;
 }
 .records-summary > .badge {
@@ -998,7 +1004,7 @@ a svg {
 .filter-chip {
   background: #fff;
   border: 1px solid #e2e7e4;
-  color: #87938c;
+  color: #565e59;
   font-size: 12px;
   padding: 9px 12px;
   border-radius: 6px;
@@ -1061,7 +1067,7 @@ a svg {
 .table-count {
   font-size: 11px;
   background: #f3f5f3;
-  color: #8b9b8d;
+  color: #545f56;
   border-radius: 5px;
   padding: 4px 7px;
   margin-left: 4px;
@@ -1069,7 +1075,7 @@ a svg {
 .source-label {
   font-size: 10px;
   letter-spacing: 1px;
-  color: #68776e;
+  color: #535f58;
 }
 .item-row {
   display: grid;
@@ -1087,7 +1093,7 @@ a svg {
 .table-header {
   font-size: 10px;
   letter-spacing: 0.8px;
-  color: #68776e;
+  color: #535f58;
   background: #fcfdfb;
   padding-top: 12px;
   padding-bottom: 12px;
@@ -1103,14 +1109,14 @@ a svg {
 }
 .item-id {
   font-size: 11px;
-  color: #b0b9b2;
+  color: #5a5f5c;
   font-variant-numeric: tabular-nums;
 }
 .item-age {
-  color: #839087;
+  color: #58605a;
 }
 .item-note {
-  color: #7b897f;
+  color: #566058;
 }
 .rating {
   display: inline-flex;
@@ -1129,25 +1135,25 @@ a svg {
   font-weight: 650;
 }
 .rating-good {
-  color: #60846a;
+  color: #486450;
 }
 .rating-good > span {
   background: #eaf3e9;
 }
 .rating-fair {
-  color: #a3844d;
+  color: #6e5831;
 }
 .rating-fair > span {
   background: #faf2df;
 }
 .rating-poor {
-  color: #ac715e;
+  color: #7e5244;
 }
 .rating-poor > span {
   background: #fcece3;
 }
 .muted {
-  color: #68776e;
+  color: #535f58;
   font-size: 12px;
 }
 .table-footer {
@@ -1156,7 +1162,7 @@ a svg {
   gap: 6px;
   padding: 11px 21px;
   font-size: 10px;
-  color: #68776e;
+  color: #535f58;
   background: #fcfdfb;
 }
 .mobile-room {
@@ -1192,7 +1198,7 @@ a svg {
   justify-content: space-between;
   gap: 16px;
   font-size: 10px;
-  color: #68776e;
+  color: #535f58;
 }
 .page-footer > span:first-child {
   display: flex;
