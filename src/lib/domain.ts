@@ -125,6 +125,7 @@ export const importNoticeSchema = z.object({
 export const inspectionSchema = z
   .object({
     schemaVersion: z.literal(1),
+    verificationOnly: z.boolean().default(false),
     id: z.string().uuid(),
     revision: z.number().int().positive(),
     property: z.object({

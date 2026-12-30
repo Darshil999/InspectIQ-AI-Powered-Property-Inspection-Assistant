@@ -15,6 +15,7 @@ import {
   CircleHelp,
   ClipboardCheck,
   FileSpreadsheet,
+  FileText,
   FolderOpen,
   GitCompareArrows,
   House,
@@ -40,15 +41,18 @@ import type { AccessResult } from "@/lib/server/gemini";
 import { InspectionWorkspace } from "./inspection-workspace";
 import { PhotoGallery } from "./photo-manager";
 import { ComparisonWorkspace } from "./comparison-workspace";
+import { ReportWorkspace } from "./report-workspace";
 import { inspectionProgress } from "@/lib/inspection-workflow";
 
-export type WorkspaceSection = "overview" | "records" | "inspection" | "photos" | "comparison";
+export type WorkspaceSection =
+  "overview" | "records" | "inspection" | "photos" | "comparison" | "report";
 const pageTitles = {
   overview: "Every detail, accounted for.",
   records: "The starting point, documented.",
   inspection: "Walk through. Leave a clear record.",
   photos: "Both views. One clear record.",
   comparison: "See the change. Make the call.",
+  report: "A complete record. Ready to share.",
 };
 const pageDescriptions = {
   overview: "A clearer picture of your property, from the first inspection to the last.",
@@ -57,6 +61,7 @@ const pageDescriptions = {
   photos: "Keep paired photographs, source credits and missing evidence visible.",
   comparison:
     "Compare the original evidence, review Gemini’s assessment and record your final decision.",
+  report: "Preview the evidence, finish your reviews and export a report that stands on its own.",
 };
 const sectionLabels = {
   overview: "Overview",
@@ -64,6 +69,7 @@ const sectionLabels = {
   inspection: "Move-out inspection",
   photos: "Photo evidence",
   comparison: "Compare & review",
+  report: "Inspection report",
 };
 
 type Props = {
@@ -72,6 +78,7 @@ type Props = {
   aiConfiguration: { configured: boolean; model: string };
   initialSection?: WorkspaceSection;
   initialItemId?: number;
+  initialPendingReview?: boolean;
 };
 type Issue = { sheet?: string; cell?: string; message: string };
 
@@ -123,11 +130,17 @@ export function Workspace({
   aiConfiguration,
   initialSection = "overview",
   initialItemId,
+  initialPendingReview = false,
 }: Props) {
   const [inspection, setInspection] = useState(initialInspection);
   const [section, setSection] = useState<WorkspaceSection>(initialSection);
   const [unsaved, setUnsaved] = useState(false);
   const [lastItemId, setLastItemId] = useState(initialItemId);
+  const [reviewEntry, setReviewEntry] = useState({
+    itemId: initialSection === "comparison" ? initialItemId : undefined,
+    pendingOnly: initialPendingReview,
+    token: 0,
+  });
   const progress = inspection ? inspectionProgress(inspection) : null;
   const [room, setRoom] = useState("All rooms");
   const [search, setSearch] = useState("");
@@ -217,7 +230,7 @@ export function Workspace({
     }
   }
 
-  function navigateSection(next: WorkspaceSection, itemId?: number) {
+  function navigateSection(next: WorkspaceSection, itemId?: number, pendingOnly = false) {
     if (next === section && (!itemId || itemId === lastItemId)) return true;
     if (
       unsaved &&
@@ -229,10 +242,14 @@ export function Workspace({
     setUnsaved(false);
     setSection(next);
     if (itemId) setLastItemId(itemId);
+    if (next === "comparison")
+      setReviewEntry((value) => ({ itemId, pendingOnly, token: value.token + 1 }));
     const params = new URLSearchParams();
     if (next !== "overview") params.set("view", next);
     if (next === "inspection" && (itemId ?? lastItemId))
       params.set("item", String(itemId ?? lastItemId));
+    if (next === "comparison" && itemId) params.set("item", String(itemId));
+    if (next === "comparison" && pendingOnly) params.set("review", "pending");
     window.history.replaceState(null, "", params.size ? `/?${params}` : "/");
     window.scrollTo({ top: 0, behavior: "instant" });
     return true;
@@ -323,6 +340,13 @@ export function Workspace({
           >
             <GitCompareArrows size={19} /> Compare &amp; review
           </button>
+          <button
+            className={clsx(section === "report" && "active")}
+            onClick={() => navigateSection("report")}
+            aria-current={section === "report" ? "page" : undefined}
+          >
+            <FileText size={19} /> Inspection report
+          </button>
         </nav>
         {inspection && (
           <div className="sidebar-property">
@@ -393,6 +417,15 @@ export function Workspace({
             </div>
           )}
 
+          {inspection?.verificationOnly && section !== "report" && (
+            <div className="report-verification-notice" role="status">
+              <AlertCircle size={19} />
+              <strong>
+                Verification-only workspace. Decisions are automated test fixtures, not genuine
+                human approvals or a submission record.
+              </strong>
+            </div>
+          )}
           {section === "overview" ? (
             <>
               {inspection ? (
@@ -902,12 +935,25 @@ export function Workspace({
             />
           ) : section === "comparison" ? (
             <ComparisonWorkspace
+              key={reviewEntry.token}
               inspection={inspection}
               model={aiConfiguration.model}
               configured={aiConfiguration.configured}
               onUpdate={setInspection}
               onDirtyChange={setUnsaved}
               onOpenItem={(id) => navigateSection("inspection", id)}
+              initialItemId={reviewEntry.itemId}
+              initialPendingOnly={reviewEntry.pendingOnly}
+              onOpenReport={() => navigateSection("report")}
+            />
+          ) : section === "report" ? (
+            <ReportWorkspace
+              key={`${inspection.id}-${inspection.revision}`}
+              inspection={inspection}
+              onUpdate={setInspection}
+              onOpenReviews={(id, pending) => navigateSection("comparison", id, pending)}
+              onOpenItem={(id) => navigateSection("inspection", id)}
+              onOpenPhotos={() => navigateSection("photos")}
             />
           ) : (
             <PhotoGallery

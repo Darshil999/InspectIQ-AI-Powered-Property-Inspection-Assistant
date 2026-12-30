@@ -6,6 +6,8 @@ import { inspectionStore } from "@/lib/server/store";
 import { geminiConfiguration } from "@/lib/server/gemini";
 import { mutationVersionSchema, WorkflowError } from "@/lib/inspection-workflow";
 import { z } from "zod";
+import { compareInspection } from "@/lib/comparison";
+import { isGroundedSuggestion } from "@/lib/server/evidence";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   const denied = requireSameOrigin(request);
@@ -36,7 +38,19 @@ export async function DELETE(request: Request) {
       throw new WorkflowError("This inspection item does not exist.", 404);
     return NextResponse.json({
       inspection: await inspectionStore.write(
-        { ...current, decisions: current.decisions.filter((d) => d.itemId !== input.data.itemId) },
+        {
+          ...current,
+          decisions: current.decisions.filter((d) => d.itemId !== input.data.itemId),
+          suggestions: current.suggestions.filter(
+            (s) =>
+              s.itemId !== input.data.itemId ||
+              isGroundedSuggestion(
+                current,
+                compareInspection(current).find((row) => row.item.id === s.itemId)!,
+                s,
+              ),
+          ),
+        },
         current.revision,
       ),
     });

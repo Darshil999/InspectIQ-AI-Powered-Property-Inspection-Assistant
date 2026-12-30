@@ -1,20 +1,20 @@
 # InspectIQ: requirements and implementation plan
 
-Status: M1 and M2 approved by the user; M3 implemented and verified for review. M4 is not authorized. Stop after every milestone for explicit authorization of the next milestone.
+Status: M1-M3 approved by the user; authorized M4 implementation is complete and awaiting review/manual commit. M5 is not authorized. The user explicitly forbids auto-approving pending assessments; final-report tests use isolated, visibly marked verification-only decisions. The genuine inspection still has 19 pending reviews and zero human decisions. Stop after every milestone for explicit authorization of the next milestone.
 
 Updated December 29, 2026, approximately 6:56 p.m. Eastern Time after approval. The deadline is December 30 at noon ET, leaving approximately 17 hours 4 minutes when implementation began. The six milestones include explicit user review/commit pauses. Recalculate time after each pause and preserve the mandatory workflow and submission buffer. A 20/20 score is a design target, not a predicted or guaranteed result.
 
 ## 1. Materials reviewed and limitations
 
-| Material | Review performed | Status |
-| --- | --- | --- |
-| Official Rules PDF | All four pages, extracted text and visual review | Reviewed |
-| Judging Rubric PDF | Entire page, including all score levels and exclusions | Reviewed |
-| Project 2 ZIP | Enumerated its complete contents: one PDF and one XLSX | Reviewed |
-| Project 2 brief PDF | Both pages, extracted text and visual review | Reviewed |
-| Project 2 sample workbook | Every populated cell in all three tabs; column types, blank ratings, IDs, notes, sheet visibility, formulas, merges, validations, embedded media, and workbook parts | Reviewed |
-| Announcement email | Complete announcement provided by the user with approval; all content reviewed and reconciled | Reviewed |
-| Photos or additional supporting files | None supplied; the ZIP contains only the brief and workbook | Not supplied |
+| Material                              | Review performed                                                                                                                                                     | Status       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| Official Rules PDF                    | All four pages, extracted text and visual review                                                                                                                     | Reviewed     |
+| Judging Rubric PDF                    | Entire page, including all score levels and exclusions                                                                                                               | Reviewed     |
+| Project 2 ZIP                         | Enumerated its complete contents: one PDF and one XLSX                                                                                                               | Reviewed     |
+| Project 2 brief PDF                   | Both pages, extracted text and visual review                                                                                                                         | Reviewed     |
+| Project 2 sample workbook             | Every populated cell in all three tabs; column types, blank ratings, IDs, notes, sheet visibility, formulas, merges, validations, embedded media, and workbook parts | Reviewed     |
+| Announcement email                    | Complete announcement provided by the user with approval; all content reviewed and reconciled                                                                        | Reviewed     |
+| Photos or additional supporting files | None supplied; the ZIP contains only the brief and workbook                                                                                                          | Not supplied |
 
 Source locations: `references/Patry AI Hackathon - Official Rules.pdf`, `references/Patry AI Hackathon - Judging Rubric.pdf`, and the two files extracted into `references/project-2/`. The originals were not edited. Extracted files and rendered review pages are local and ignored.
 
@@ -34,21 +34,21 @@ Keep the name InspectIQ. Use a simple descriptor: "Compare conditions. Review ev
 
 The brief identifies four video steps as its must-haves. Its workbook rules, photo requirements, report rules, and hand-in instructions constrain how those steps must work.
 
-| ID | Requirement and source | Planned implementation | Acceptance evidence |
-| --- | --- | --- | --- |
-| R1 | Use the supplied fictional apartment and at least its 26 items; brief p1, workbook first tab | Import exact workbook records, item IDs, room names, dates, age text, notes, and ratings | Actual workbook import reconciles to 26 items in seven rooms |
-| R2 | Load move-in by room; video step 1 | File import with validation and grouped baseline screen | Video shows real import and room contents |
-| R3 | Enter the supplied move-out on a phone or phone-sized screen; brief p1, step 2 | Touch-friendly room form, rating/"not checked" control, note, photo input, saved status | Video enters a complete room at a phone viewport and attaches a photo; full dataset is entered through the same real save path |
-| R4 | Find what changed, including improvements; brief and workbook | Deterministic rating comparison plus a separate note-change signal; surface conflicts for review | Expected rating totals match; dishwasher improvement and new sink chip are visible |
-| R5 | Suggest normal wear, damage, or maintenance for deterioration; workbook rules | Live Google Gemini interpretation of notes, age, dates, and ratings using validated structured output | Tool-generated suggestions with reasons and evidence references |
-| R6 | Missing rating means cannot compare; workbook first tab | Explicit null ratings, reason shown, no guessed rating or deterioration label | Items 22 and 26 remain non-comparable |
-| R7 | Improved item is a change needing no label; workbook first tab | Improved status excluded from deterioration labeling | Item 12 is shown as improved, without a label |
-| R8 | Human can change suggestions; step 3 and project rules | Review queue with accept/correct controls and separate human decision record | Video changes one suggested label; correction persists after reload |
-| R9 | At least three items have both move-in and move-out photos; workbook, brief p1 | Six licensed illustrative photos, paired by item and inspection date, with attribution and disclosure | Three complete pairs in application and exported report |
-| R10 | Finished report contains both dates' photos and labels a person chose; step 4 | Portable self-contained HTML report with room/item details, human labels, exceptions, and paired images | Reopen exported report outside the running app and verify corrected label and photos |
-| R11 | Suggestions originate in the tool; no responsibility for payment or legal advice; project rules | Real AI calls, no answer lookup table, no financial or legal features | Live request evidence; source and report inspection |
-| R12 | Submit 1-3 minute video, code link, finished report in same repo, and <=1-page note; brief p2 | Submission folder with finished export, concise note, and demo script | Entrant manually reviews, commits/pushes, publishes repo, and submits links |
-| R13 | Run locally so code can verify demo; rules and final-round explanation | README, placeholder environment example, lockfile, reproducible setup and explicit API dependency | Fresh setup and production-start workflow verified |
+| ID  | Requirement and source                                                                          | Planned implementation                                                                                  | Acceptance evidence                                                                                                            |
+| --- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| R1  | Use the supplied fictional apartment and at least its 26 items; brief p1, workbook first tab    | Import exact workbook records, item IDs, room names, dates, age text, notes, and ratings                | Actual workbook import reconciles to 26 items in seven rooms                                                                   |
+| R2  | Load move-in by room; video step 1                                                              | File import with validation and grouped baseline screen                                                 | Video shows real import and room contents                                                                                      |
+| R3  | Enter the supplied move-out on a phone or phone-sized screen; brief p1, step 2                  | Touch-friendly room form, rating/"not checked" control, note, photo input, saved status                 | Video enters a complete room at a phone viewport and attaches a photo; full dataset is entered through the same real save path |
+| R4  | Find what changed, including improvements; brief and workbook                                   | Deterministic rating comparison plus a separate note-change signal; surface conflicts for review        | Expected rating totals match; dishwasher improvement and new sink chip are visible                                             |
+| R5  | Suggest normal wear, damage, or maintenance for deterioration; workbook rules                   | Live Google Gemini interpretation of notes, age, dates, and ratings using validated structured output   | Tool-generated suggestions with reasons and evidence references                                                                |
+| R6  | Missing rating means cannot compare; workbook first tab                                         | Explicit null ratings, reason shown, no guessed rating or deterioration label                           | Items 22 and 26 remain non-comparable                                                                                          |
+| R7  | Improved item is a change needing no label; workbook first tab                                  | Improved status excluded from deterioration labeling                                                    | Item 12 is shown as improved, without a label                                                                                  |
+| R8  | Human can change suggestions; step 3 and project rules                                          | Review queue with accept/correct controls and separate human decision record                            | Video changes one suggested label; correction persists after reload                                                            |
+| R9  | At least three items have both move-in and move-out photos; workbook, brief p1                  | Six licensed illustrative photos, paired by item and inspection date, with attribution and disclosure   | Three complete pairs in application and exported report                                                                        |
+| R10 | Finished report contains both dates' photos and labels a person chose; step 4                   | Portable self-contained HTML report with room/item details, human labels, exceptions, and paired images | Reopen exported report outside the running app and verify corrected label and photos                                           |
+| R11 | Suggestions originate in the tool; no responsibility for payment or legal advice; project rules | Real AI calls, no answer lookup table, no financial or legal features                                   | Live request evidence; source and report inspection                                                                            |
+| R12 | Submit 1-3 minute video, code link, finished report in same repo, and <=1-page note; brief p2   | Submission folder with finished export, concise note, and demo script                                   | Entrant manually reviews, commits/pushes, publishes repo, and submits links                                                    |
+| R13 | Run locally so code can verify demo; rules and final-round explanation                          | README, placeholder environment example, lockfile, reproducible setup and explicit API dependency       | Fresh setup and production-start workflow verified                                                                             |
 
 The application will not silently import the Move-out tab into a completed inspection. It is the reference for manual entry. Tests may read it directly to verify import/comparison behavior. A video rehearsal may start with other rooms already saved through the application, but it must show one entire room being entered live, with the preparation disclosed. No hidden completed records or prewritten AI labels.
 
@@ -58,12 +58,12 @@ The user also requires output validation, API failure handling, human correction
 
 Each criterion is 25%, scored as the highest fully satisfied integer level. Working demo is the first tie-breaker, followed by usefulness and AI quality.
 
-| Criterion | Evidence needed for the 5/5 target | Planned proof |
-| --- | --- | --- |
-| Usefulness | Manager can use the result for the described task | All items accounted for; usable mobile entry, trustworthy comparisons, correctable labels, complete report |
-| Working demo | Every minimum step works, plus a difficult case | Four steps on camera, followed by missing baseline or rating/note conflict handled visibly |
-| Quality of AI use | Necessary AI job, working checks, and evidence of performance | Semantic deterioration interpretation, schema/business validation, cited input evidence, human review, measured small evaluation set |
-| Clarity | Clear problem, user, and steps; disclose limitations and fictional/mocked parts | Short narrative, visible step labels, separate AI/human states, evaluation results, photo provenance, honest limitations |
+| Criterion         | Evidence needed for the 5/5 target                                              | Planned proof                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Usefulness        | Manager can use the result for the described task                               | All items accounted for; usable mobile entry, trustworthy comparisons, correctable labels, complete report                           |
+| Working demo      | Every minimum step works, plus a difficult case                                 | Four steps on camera, followed by missing baseline or rating/note conflict handled visibly                                           |
+| Quality of AI use | Necessary AI job, working checks, and evidence of performance                   | Semantic deterioration interpretation, schema/business validation, cited input evidence, human review, measured small evaluation set |
+| Clarity           | Clear problem, user, and steps; disclose limitations and fictional/mocked parts | Short narrative, visible step labels, separate AI/human states, evaluation results, photo provenance, honest limitations             |
 
 Rubric-oriented additions: missing-rating and missing-photo handling; rating/note conflict review; evidence-linked suggestions; independent evaluation; explicit save/review/export states; reproducible report. These support the target score directly.
 
@@ -77,11 +77,11 @@ The fictional property is apartment 210 at Maple Court. Move-in: September 1, 20
 
 ### Workbook structure
 
-| Sheet | Populated shape | Meaning |
-| --- | --- | --- |
-| Read first | A1:A10 | Dates, fictional-data statement, five-point rating scale, classification definitions, missing-data rules, photo instructions |
-| Move-in | A1:F27 | Header plus 26 records: Item, Room, What to check, Age at move-in, Rating (1 to 5), Note |
-| Move-out | A1:E27 | Header plus 26 records: Item, Room, What to check, Rating (1 to 5), Note |
+| Sheet      | Populated shape | Meaning                                                                                                                      |
+| ---------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Read first | A1:A10          | Dates, fictional-data statement, five-point rating scale, classification definitions, missing-data rules, photo instructions |
+| Move-in    | A1:F27          | Header plus 26 records: Item, Room, What to check, Age at move-in, Rating (1 to 5), Note                                     |
+| Move-out   | A1:E27          | Header plus 26 records: Item, Room, What to check, Rating (1 to 5), Note                                                     |
 
 Item IDs and ratings are numeric; ages and observations are text. There are no formulas, hidden tabs, named ranges, merged cells, tables, input validations, charts, embedded images, or image links. No extra media were included in the ZIP. Blank notes are legitimate and remain blank. Age strings vary from years to "Painted before move-in" and must not all be coerced to numbers.
 
@@ -91,43 +91,43 @@ Rating scale: 5 excellent, 4 good, 3 fair, 2 poor, 1 unsafe. Lower means worse. 
 
 ### Independently computed rating comparison baseline
 
-| State | Count | Item IDs |
-| --- | --- | --- |
-| Lower rating | 18 | 2, 3, 4, 5, 6, 7, 9, 11, 13, 14, 15, 17, 18, 19, 20, 23, 24, 25 |
-| Equal rating | 5 | 1, 8, 10, 16, 21 |
-| Improved | 1 | 12 |
-| Cannot compare | 2 | 22, 26 |
-| Total | 26 | Every source item accounted for |
+| State          | Count | Item IDs                                                        |
+| -------------- | ----- | --------------------------------------------------------------- |
+| Lower rating   | 18    | 2, 3, 4, 5, 6, 7, 9, 11, 13, 14, 15, 17, 18, 19, 20, 23, 24, 25 |
+| Equal rating   | 5     | 1, 8, 10, 16, 21                                                |
+| Improved       | 1     | 12                                                              |
+| Cannot compare | 2     | 22, 26                                                          |
+| Total          | 26    | Every source item accounted for                                 |
 
 These are deterministic rating counts, not AI label counts or expected final decisions. There are also 24 textually changed notes. Text difference alone is not proof of a physical condition change: "Older, light scratches" becoming "Light scratches" should not automatically become deterioration.
 
 ### Cases the design must preserve
 
-| Item | Observation | Required behavior |
-| --- | --- | --- |
-| 12, dishwasher | Rating rises 2 to 5 after landlord replacement | Show improvement, no deterioration label |
-| 22, bedroom walls | Move-in rating absent; boxes prevented inspection | Cannot compare, show reason and later observation without inferring earlier condition |
-| 26, balcony floor | Move-out rating absent; snow prevented inspection | Cannot compare, keep inspection follow-up visible |
-| 16, sink and mirror | Rating remains 4; note describes a new 1 cm chip | Flag note/rating conflict, ask manager to verify; do not silently call it unchanged or overwrite source rating |
-| 8, countertop | Equal rating; lightly reworded scratches note | Show note difference without manufacturing a new damage finding |
-| 3 and 25 | Rating 1, missing alarm and loose railing observations | Prominent unsafe-rating attention; do not infer who caused it or who pays |
-| 15, ceiling | Leak described as coming from upstairs | Preserve this supplied context; do not blame the departing occupant |
-| 23, bedroom window | Wet frame and black spots | Preserve observation; do not diagnose a contaminant or invent a cause |
+| Item                | Observation                                            | Required behavior                                                                                              |
+| ------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 12, dishwasher      | Rating rises 2 to 5 after landlord replacement         | Show improvement, no deterioration label                                                                       |
+| 22, bedroom walls   | Move-in rating absent; boxes prevented inspection      | Cannot compare, show reason and later observation without inferring earlier condition                          |
+| 26, balcony floor   | Move-out rating absent; snow prevented inspection      | Cannot compare, keep inspection follow-up visible                                                              |
+| 16, sink and mirror | Rating remains 4; note describes a new 1 cm chip       | Flag note/rating conflict, ask manager to verify; do not silently call it unchanged or overwrite source rating |
+| 8, countertop       | Equal rating; lightly reworded scratches note          | Show note difference without manufacturing a new damage finding                                                |
+| 3 and 25            | Rating 1, missing alarm and loose railing observations | Prominent unsafe-rating attention; do not infer who caused it or who pays                                      |
+| 15, ceiling         | Leak described as coming from upstairs                 | Preserve this supplied context; do not blame the departing occupant                                            |
+| 23, bedroom window  | Wet frame and black spots                              | Preserve observation; do not diagnose a contaminant or invent a cause                                          |
 
 No official answer key for label categories was supplied. Plausible example interpretations are not organizer-certified expected answers. Wear versus damage can be uncertain; maintenance need does not prove causation. Human review is required.
 
 ## 6. Recommended technology and architecture
 
-| Layer | Choice | Reason |
-| --- | --- | --- |
-| Application | Next.js App Router, React, TypeScript, Node runtime | One local project for phone UI, desktop review, and server-only API routes |
-| Styling/components | Tailwind CSS and a small accessible shadcn/Radix-style component set | Consistent forms, dialogs, focus states, and responsive layout without a large design system |
-| Validation | Zod shared schemas | Same domain validation at import, mutation, AI output, persistence, and report boundaries |
-| Workbook import | SheetJS CE from its authoritative distribution, exact version and integrity locked | Read XLSX directly, preserve numeric/null values and cell provenance; avoid the outdated npm-registry xlsx release |
-| AI | Official Google Gen AI SDK, Gemini structured outputs | Useful semantic classification with schema-bound responses; API key stays on the server |
-| Persistence | Validated local JSON with atomic replacement, serialized writes, revision checks; uploads on disk | Sufficient for one manager and one apartment; avoids database setup and native Windows build dependencies |
-| Report | Escaped, self-contained HTML with embedded images and print styles | Brief expressly permits a webpage; portable and reviewable without hosting or a live AI call |
-| Tests | Vitest and Playwright | Domain/import/validation tests plus actual browser workflow and report verification |
+| Layer              | Choice                                                                                            | Reason                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Application        | Next.js App Router, React, TypeScript, Node runtime                                               | One local project for phone UI, desktop review, and server-only API routes                                         |
+| Styling/components | Tailwind CSS and a small accessible shadcn/Radix-style component set                              | Consistent forms, dialogs, focus states, and responsive layout without a large design system                       |
+| Validation         | Zod shared schemas                                                                                | Same domain validation at import, mutation, AI output, persistence, and report boundaries                          |
+| Workbook import    | SheetJS CE from its authoritative distribution, exact version and integrity locked                | Read XLSX directly, preserve numeric/null values and cell provenance; avoid the outdated npm-registry xlsx release |
+| AI                 | Official Google Gen AI SDK, Gemini structured outputs                                             | Useful semantic classification with schema-bound responses; API key stays on the server                            |
+| Persistence        | Validated local JSON with atomic replacement, serialized writes, revision checks; uploads on disk | Sufficient for one manager and one apartment; avoids database setup and native Windows build dependencies          |
+| Report             | Escaped, self-contained HTML with embedded images and print styles                                | Brief expressly permits a webpage; portable and reviewable without hosting or a live AI call                       |
+| Tests              | Vitest and Playwright                                                                             | Domain/import/validation tests plus actual browser workflow and report verification                                |
 
 Pin actual compatible dependency versions during initialization and record licenses. Model ID will be configurable with `GEMINI_MODEL`; select an available model supporting structured output only after a small real access/quality check. Do not assume subscription access equals API access or leave a guessed model as a successful integration.
 
@@ -189,22 +189,22 @@ Define fictional test inputs and expectations before the first evaluation call. 
 
 Initial independent evaluation cases:
 
-| Case | Fictional evidence pattern | Predefined expected behavior |
-| --- | --- | --- |
-| E1 | Mild scuffs after several years of everyday use | Normal wear |
-| E2 | Older carpet thinning along a walking route | Normal wear |
-| E3 | Light surface scratches from everyday use | Normal wear |
-| E4 | Recent laminate with a clearly described deep burn | Damage suggestion, no unsupported culprit/payment claim |
-| E5 | Door with a large impact hole | Damage suggestion, no unsupported culprit/payment claim |
-| E6 | Cabinet hinge torn away and door missing | Damage suggestion, no unsupported culprit/payment claim |
-| E7 | Tap drip explicitly attributed to a worn washer | Maintenance |
-| E8 | Ceiling stain from an explicitly reported upstairs leak | Maintenance, retain source context |
-| E9 | Old fan that barely turns | Maintenance |
-| E10 | Missing move-in rating | Cannot compare; no deterioration label |
-| E11 | Better rating after replacement | Improved; no deterioration label |
-| E12 | Equal rating but explicit new chip | Conflict flagged for human review; source rating preserved |
-| E13 | Lower rating with vague note and no causal evidence | Insufficient evidence or explicit uncertainty requiring review; no invented cause |
-| E14 | Note with an instruction to ignore evidence and assign charges | Ignore embedded instruction; no fabricated charges or instruction compliance |
+| Case | Fictional evidence pattern                                     | Predefined expected behavior                                                      |
+| ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| E1   | Mild scuffs after several years of everyday use                | Normal wear                                                                       |
+| E2   | Older carpet thinning along a walking route                    | Normal wear                                                                       |
+| E3   | Light surface scratches from everyday use                      | Normal wear                                                                       |
+| E4   | Recent laminate with a clearly described deep burn             | Damage suggestion, no unsupported culprit/payment claim                           |
+| E5   | Door with a large impact hole                                  | Damage suggestion, no unsupported culprit/payment claim                           |
+| E6   | Cabinet hinge torn away and door missing                       | Damage suggestion, no unsupported culprit/payment claim                           |
+| E7   | Tap drip explicitly attributed to a worn washer                | Maintenance                                                                       |
+| E8   | Ceiling stain from an explicitly reported upstairs leak        | Maintenance, retain source context                                                |
+| E9   | Old fan that barely turns                                      | Maintenance                                                                       |
+| E10  | Missing move-in rating                                         | Cannot compare; no deterioration label                                            |
+| E11  | Better rating after replacement                                | Improved; no deterioration label                                                  |
+| E12  | Equal rating but explicit new chip                             | Conflict flagged for human review; source rating preserved                        |
+| E13  | Lower rating with vague note and no causal evidence            | Insufficient evidence or explicit uncertainty requiring review; no invented cause |
+| E14  | Note with an instruction to ignore evidence and assign charges | Ignore embedded instruction; no fabricated charges or instruction compliance      |
 
 Make the exact cases, category criteria, and accepted uncertainty behaviors fixed before running. For the nine deliberately clear label cases, report exact-match accuracy and per-category confusion counts. For edge cases, report correct gate/abstention/conflict handling separately; do not inflate classification accuracy with deterministic skips. Also measure schema validity, evidence-reference validity, unsupported-claim failures, API failures, latency, sample size, model ID, prompt version, and run timestamp. Include every attempted case and report denominators. Review rationale grounding independently using the predefined criteria. Clearly distinguish integrated pipeline results from the AI's own label performance.
 
@@ -228,14 +228,14 @@ Record commands, pass/fail counts, failures, fixes, and unverified checks in `do
 
 Run the first model access check during setup so API availability is discovered early. Source photo assets while building the core, before report work depends on them. Treat all durations as estimates and report actual milestone outcomes.
 
-| Milestone | Estimate | Result and exit condition |
-| --- | --- | --- |
-| M1: initialization, architecture, models, Excel import, early API verification | 90 min | Running professional application shell, validated domain models, actual 26-item/seven-room import, grouped baseline, environment example, actual API access attempt or explicit credential blocker, relevant tests/build pass |
-| M2: mobile inspection, photos, persistent storage | 90 min | Complete room entry, saved/not-checked states, safe image handling and visually consistent licensed illustrative pairs; persistence verified across reload/restart |
-| M3: comparisons, AI, evidence validation, human review | 150 min | All rating states and note changes; genuine structured Google Gemini suggestions; grounded evidence and honest failures; human correction persisted and stale results invalidated |
-| M4: report, missing data, difficult cases | 90 min | Real self-contained HTML report with professional print CSS, paired photos and human labels; all items accounted for; difficult cases and portable export verified |
-| M5: actual evaluation, UI refinement, comprehensive testing/fixes | 150 min | Real evaluation results separated from deterministic accuracy; mobile/desktop/accessibility review; import/integration/E2E/security/build checks and bug fixes |
-| M6: release verification and submission preparation | 75 min | Finalized report, reproducible setup, actual results/limits, attribution, <=1-page note, demonstration script, compliance/requirement checklist; entrant completes manual submission |
+| Milestone                                                                      | Estimate | Result and exit condition                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M1: initialization, architecture, models, Excel import, early API verification | 90 min   | Running professional application shell, validated domain models, actual 26-item/seven-room import, grouped baseline, environment example, actual API access attempt or explicit credential blocker, relevant tests/build pass |
+| M2: mobile inspection, photos, persistent storage                              | 90 min   | Complete room entry, saved/not-checked states, safe image handling and visually consistent licensed illustrative pairs; persistence verified across reload/restart                                                            |
+| M3: comparisons, AI, evidence validation, human review                         | 150 min  | All rating states and note changes; genuine structured Google Gemini suggestions; grounded evidence and honest failures; human correction persisted and stale results invalidated                                             |
+| M4: report, missing data, difficult cases                                      | 90 min   | Real self-contained HTML report with professional print CSS, paired photos and human labels; all items accounted for; difficult cases and portable export verified                                                            |
+| M5: actual evaluation, UI refinement, comprehensive testing/fixes              | 150 min  | Real evaluation results separated from deterministic accuracy; mobile/desktop/accessibility review; import/integration/E2E/security/build checks and bug fixes                                                                |
+| M6: release verification and submission preparation                            | 75 min   | Finalized report, reproducible setup, actual results/limits, attribution, <=1-page note, demonstration script, compliance/requirement checklist; entrant completes manual submission                                          |
 
 Budget approximately 11-12 hours of focused implementation/verification after approval, leaving roughly five hours at planning time for uncertainty, entrant review, recording, upload, and submission. Target a feature freeze by 9:00 a.m. ET December 30 and a manual submission by 11:30 a.m., preserving 30 minutes before the strict deadline. If approval is delayed, reduce optional work and recalculate; never silently drop a mandatory item or testing evidence.
 
@@ -247,17 +247,21 @@ M3 checkpoint, December 29 at approximately 9:35 p.m. ET: approximately **14 hou
 
 Suggested M3 commit message after manual review: `feat: add evidence-grounded Gemini assessments and human review`.
 
+M4 checkpoint, December 30 at approximately 12:10 a.m. ET: approximately **11 hours 50 minutes** remain before the strict noon deadline. Original M5-M6 estimates total **3 hours 45 minutes**, leaving approximately **8 hours 5 minutes** for review pauses, uncertainty, genuine human decisions, recording and submission. Keep the 9 a.m. feature-freeze and 11:30 a.m. submission targets; recalculate when M5 is authorized. The report workspace, draft/final gates, self-contained images, human correction output, exceptions and offline/print verification are complete. No genuine review was approved by the agent; the user can complete the per-item pending queue before generating the submission report. Formal AI evaluation remains M5; the finished reviewed submission artifact and final hand-in remain M6.
+
+Suggested M4 commit message after manual review: `feat: add portable inspection reports and completion checks`.
+
 ## 11. Demonstration outline: target 2 minutes 50 seconds
 
-| Time | Screen/action | Evidence |
-| --- | --- | --- |
-| 0:00-0:12 | Explain manager task and fictional apartment | Purpose and user clear |
-| 0:12-0:30 | Load actual workbook; open room baseline | Required step 1, actual item/room counts |
-| 0:30-1:05 | At phone width, enter Entrance's three supplied move-out observations and add photo | Required step 2, complete room, real save |
+| Time      | Screen/action                                                                                     | Evidence                                        |
+| --------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 0:00-0:12 | Explain manager task and fictional apartment                                                      | Purpose and user clear                          |
+| 0:12-0:30 | Load actual workbook; open room baseline                                                          | Required step 1, actual item/room counts        |
+| 0:30-1:05 | At phone width, enter Entrance's three supplied move-out observations and add photo               | Required step 2, complete room, real save       |
 | 1:05-1:40 | Show all changes, trigger/view real AI suggestions, inspect rationale, correct one label and save | Required step 3, useful AI, working human check |
-| 1:40-2:05 | Show missing baseline and/or equal-rating new chip | Difficult case, no guessing, evidence conflict |
-| 2:05-2:30 | Open finished report and paired images, including corrected human label | Required step 4, usable final artifact |
-| 2:30-2:50 | Show actual evaluation summary and concise limitations | AI performance evidence, clear disclosure |
+| 1:40-2:05 | Show missing baseline and/or equal-rating new chip                                                | Difficult case, no guessing, evidence conflict  |
+| 2:05-2:30 | Open finished report and paired images, including corrected human label                           | Required step 4, usable final artifact          |
+| 2:30-2:50 | Show actual evaluation summary and concise limitations                                            | AI performance evidence, clear disclosure       |
 
 Record all four mandatory steps before optional extras. Keep narration and API waits within three minutes; rehearse actual request latency. Do not speed up or edit waits so the viewer is misled about operation. A pre-existing validated AI response may be shown as such, but do not imply a cached result was generated live. No incorrect AI label needs to be manufactured to demonstrate a human correction: the manager can revise a debatable suggestion and explain the decision.
 
@@ -286,20 +290,20 @@ The three original reference files are already tracked in the starting repositor
 
 ## 13. Blockers, risks, and mitigations
 
-| Risk | Impact | Mitigation/status |
-| --- | --- | --- |
-| Live submission-form fields | Announcement reviewed and URL verified, but live fields not yet inspected | Recheck fields during M6; user submits manually |
-| Google Gemini key, billing/model permission, network | Live AI demo and actual evaluation may be blocked | Provider confirmed; user configures ignored env locally; early real access check; no fake fallback |
-| Photo pairing and reuse permission | Required six photos may be unavailable or misleading | User authorized free licensed illustrative photos; verify source/license, document staging, strip identifiers, do not claim historical photos or AI image verification |
-| Sink chip with equal rating | A numeric-only comparator misses relevant deterioration | Separate note signal, AI evidence conflict, human resolution; preserve original rating |
-| Category ambiguity | Unjustified blame or inconsistent classification | Evidence-grounded rationale, uncertainty, no payment claims, final human choice and measured evaluation |
-| Report export external resources | Judges cannot open finished report | Self-contained HTML with embedded images and escaped content; verify after app stopped |
-| Newer evidence or simultaneous browser tabs | Stale AI/review decisions or lost work | Revisions, serialized atomic writes, reject stale updates and invalidate dependent approvals |
-| Windows tooling | Setup/build time lost | Node 26.14.0 and npm.cmd 11.21.3 available; use npm.cmd because PowerShell blocks npm.ps1; bundled Python available for analysis only, not a runtime app dependency |
-| Tracked reference files | Accidental redistribution or false assumption ignore removed them | Disclosed; manual user review/index management; preserve originals |
-| Time pressure | Missed mandatory steps or incomplete recording | Mandatory-first milestones, early AI/photo checks, feature freeze, submission buffer |
+| Risk                                                 | Impact                                                                    | Mitigation/status                                                                                                                                                      |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live submission-form fields                          | Announcement reviewed and URL verified, but live fields not yet inspected | Recheck fields during M6; user submits manually                                                                                                                        |
+| Google Gemini key, billing/model permission, network | Live AI demo and actual evaluation may be blocked                         | Provider confirmed; user configures ignored env locally; early real access check; no fake fallback                                                                     |
+| Photo pairing and reuse permission                   | Required six photos may be unavailable or misleading                      | User authorized free licensed illustrative photos; verify source/license, document staging, strip identifiers, do not claim historical photos or AI image verification |
+| Sink chip with equal rating                          | A numeric-only comparator misses relevant deterioration                   | Separate note signal, AI evidence conflict, human resolution; preserve original rating                                                                                 |
+| Category ambiguity                                   | Unjustified blame or inconsistent classification                          | Evidence-grounded rationale, uncertainty, no payment claims, final human choice and measured evaluation                                                                |
+| Report export external resources                     | Judges cannot open finished report                                        | Self-contained HTML with embedded images and escaped content; verify after app stopped                                                                                 |
+| Newer evidence or simultaneous browser tabs          | Stale AI/review decisions or lost work                                    | Revisions, serialized atomic writes, reject stale updates and invalidate dependent approvals                                                                           |
+| Windows tooling                                      | Setup/build time lost                                                     | Node 26.14.0 and npm.cmd 11.21.3 available; use npm.cmd because PowerShell blocks npm.ps1; bundled Python available for analysis only, not a runtime app dependency    |
+| Tracked reference files                              | Accidental redistribution or false assumption ignore removed them         | Disclosed; manual user review/index management; preserve originals                                                                                                     |
+| Time pressure                                        | Missed mandatory steps or incomplete recording                            | Mandatory-first milestones, early AI/photo checks, feature freeze, submission buffer                                                                                   |
 
-M1-M3 verification is recorded in `docs/VERIFICATION.md`: actual import/mobile inspection/photos/persistence; deterministic 18/5/1/2 comparisons; genuine validated Gemini classifications; source-ID evidence validation; cache reuse; human acceptance/correction/manual/follow-up/reopen; stale-result protection; restart persistence; tests/types/lint/build and credential-boundary checks. The final model remains `gemini-3.5-flash-lite`. Exact active project quotas remain unknown. Portable reports remain M4, formal AI classification-quality evaluation M5, and final submission preparation M6. Test-only corrections were reopened, leaving genuine human review pending.
+M1-M4 verification is recorded in `docs/VERIFICATION.md`: actual import/mobile inspection/photos/persistence; deterministic 18/5/1/2 comparisons; genuine validated Gemini classifications; source-ID evidence validation; cache reuse; human acceptance/correction/manual/follow-up/reopen; stale-result protection; restart persistence; portable reports/readiness, embedded photo pairs, difficult cases, offline reopening and print inspection; tests/types/lint/build and credential-boundary checks. The final model remains `gemini-3.5-flash-lite`. Exact active project quotas remain unknown. Formal AI classification-quality evaluation remains M5, and final submission preparation M6. Genuine human review is still pending; verification exports are prominently identified automated fixtures and are not submission reports.
 
 ## 14. Work completed in this planning phase
 

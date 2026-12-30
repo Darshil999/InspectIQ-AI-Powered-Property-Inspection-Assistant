@@ -46,6 +46,9 @@ type Props = {
   onUpdate: (inspection: Inspection) => void;
   onDirtyChange: (dirty: boolean) => void;
   onOpenItem: (id: number) => void;
+  initialItemId?: number;
+  initialPendingOnly?: boolean;
+  onOpenReport?: () => void;
 };
 type Filters = { room: string; change: string; review: string; search: string };
 const emptyFilters: Filters = { room: "all", change: "all", review: "all", search: "" };
@@ -65,12 +68,20 @@ export function ComparisonWorkspace({
   onUpdate,
   onDirtyChange,
   onOpenItem,
+  initialItemId,
+  initialPendingOnly = false,
+  onOpenReport,
 }: Props) {
   const rows = compareInspection(inspection),
     summary = comparisonSummary(inspection);
-  const [filters, setFilters] = useState<Filters>(emptyFilters);
+  const [filters, setFilters] = useState<Filters>({
+    ...emptyFilters,
+    review: initialPendingOnly ? "pending" : "all",
+  });
   const [activeId, setActiveId] = useState(
-    rows.find((row) => row.requiresReview)?.item.id ?? rows[0].item.id,
+    initialItemId && rows.some((row) => row.item.id === initialItemId)
+      ? initialItemId
+      : (rows.find((row) => row.requiresReview)?.item.id ?? rows[0].item.id),
   );
   const [dirty, setDirty] = useState(false),
     [busy, setBusy] = useState(false);
@@ -322,6 +333,12 @@ export function ComparisonWorkspace({
           aria-label="Human reviews recorded"
         />
         <p className="ai-policy-line">
+          {filters.review === "pending" && (
+            <>
+              Each saved decision advances to the next pending item. Every category still requires
+              your action.{" "}
+            </>
+          )}
           Google Gemini · {model} · Up to six items per batch with server pacing. Text evidence
           only; illustrative photos are not analyzed. Numeric comparisons are deterministic, not AI
           accuracy.
@@ -660,8 +677,21 @@ export function ComparisonWorkspace({
         ) : (
           <section className="comparison-detail empty-comparison">
             <Search size={34} />
-            <h2>No matching comparisons</h2>
-            <p>Adjust a filter to continue the review.</p>
+            <h2>
+              {filters.review === "pending" && summary.remaining === 0
+                ? "Review queue complete"
+                : "No matching comparisons"}
+            </h2>
+            <p>
+              {filters.review === "pending" && summary.remaining === 0
+                ? "All required decisions are recorded. Open the report to check exceptions and export readiness."
+                : "Adjust a filter to continue the review."}
+            </p>
+            {filters.review === "pending" && summary.remaining === 0 && onOpenReport && (
+              <button className="button button-primary" onClick={onOpenReport}>
+                Open report workspace
+              </button>
+            )}
           </section>
         )}
       </div>
